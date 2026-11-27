@@ -4,6 +4,11 @@
 #    db         -> MySQL 8.0                   (imagen oficial)
 #    phpmyadmin -> ver la base de datos        (imagen oficial)
 #
+#  Antes de iniciar (solo la primera vez): copiar los secretos
+#    docker/app.env.example -> docker/app.env
+#    docker/db.env.example  -> docker/db.env
+#  y llenarlos. Esos dos archivos NO se suben a git.
+#
 #  Iniciar:   docker compose up -d
 #  Detener:   docker compose down
 # =====================================================================
@@ -19,11 +24,11 @@ services:
     restart: unless-stopped
     ports:
       - "8080:80"                       # http://localhost:8080
+    env_file: docker/app.env            # APP_KEY y DB_PASSWORD
     environment:
       APP_NAME: "RSU Reciclaje"
       APP_ENV: production
       APP_DEBUG: "false"
-      APP_KEY: base64:7zZZm1DGGtpRYIRwjMmhbW08FCCuCIQixFWKdLdoWDE=
       APP_URL: http://localhost:8080
       APP_TIMEZONE: America/Lima
       APP_LOCALE: es
@@ -34,7 +39,6 @@ services:
       DB_PORT: 3306
       DB_DATABASE: rsu_reciclaje
       DB_USERNAME: rsu
-      DB_PASSWORD: rsu_secret
       SESSION_DRIVER: database
       CACHE_STORE: database
       QUEUE_CONNECTION: database
@@ -53,18 +57,18 @@ services:
     image: mysql:8.0
     container_name: rsu-db
     restart: unless-stopped
+    env_file: docker/db.env             # MYSQL_PASSWORD y MYSQL_ROOT_PASSWORD
     environment:
       MYSQL_DATABASE: rsu_reciclaje
       MYSQL_USER: rsu
-      MYSQL_PASSWORD: rsu_secret
-      MYSQL_ROOT_PASSWORD: root_secret
       TZ: America/Lima
     ports:
-      - "3307:3306"                     # opcional: HeidiSQL/Workbench en el puerto 3307
+      - "127.0.0.1:3307:3306"           # opcional: HeidiSQL/Workbench en el puerto 3307 (solo esta PC)
     volumes:
       - rsu-mysql:/var/lib/mysql        # los datos NO se pierden al borrar el contenedor
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_secret"]
+      # $$ = la variable se lee dentro del contenedor, no se escribe aquí
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -77,11 +81,9 @@ services:
     container_name: rsu-phpmyadmin
     restart: unless-stopped
     ports:
-      - "8081:80"                       # http://localhost:8081
+      - "127.0.0.1:8081:80"             # http://localhost:8081 (solo esta PC)
     environment:
-      PMA_HOST: db
-      PMA_USER: root
-      PMA_PASSWORD: root_secret
+      PMA_HOST: db                      # pide usuario y contraseña al entrar (rsu o root)
     depends_on:
       - db
     networks:

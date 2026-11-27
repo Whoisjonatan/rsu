@@ -27,3 +27,6 @@ storage/pail
 # Imágenes subidas en local (en Docker viven en un volumen)
 storage/app/public/*
 !storage/app/public/.gitignore
+# Secretos de Docker: van por env_file, nunca dentro de la imagen
+docker/*.env
+docker/*.env.example
