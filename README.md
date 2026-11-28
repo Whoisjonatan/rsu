@@ -3,62 +3,177 @@
 Sistema informático para el proyecto de reciclaje del área de RSU — Escuela de Ingeniería de
 Sistemas y Computación, USAT.
 
-**Todo vive en esta carpeta:** el panel web (vistas Blade) y el API REST que consumirá la app
-móvil. No hay un front aparte que levantar.
+**Todo el backend vive en esta carpeta:** el panel web (vistas Blade) y el API REST que consume
+la app móvil Android (repositorio aparte, `rsu_app`). No hay un front web aparte que levantar.
 
 ```
-C:\laragon\www\rsu-back     Laravel 12 + Eloquent + Blade + Alpine.js + Tailwind 4
-  ├── resources/views/       El panel web
-  ├── routes/web.php         Pantallas, con sesión por cookie
-  └── routes/api.php         API REST para la app móvil, con token Bearer de Sanctum
+rsu/                       Laravel 12 + Eloquent + Blade + Alpine.js + Tailwind 4
+  ├── resources/views/     El panel web
+  ├── routes/web.php       Pantallas, con sesión por cookie
+  └── routes/api.php       API REST para la app móvil, con token Bearer de Sanctum
 ```
 
-## Requisitos
+Hay dos formas de levantarlo: **con Laragon** (para desarrollar) o **con Docker** (sin instalar
+PHP ni MySQL).
 
-- PHP 8.2+ y Composer (vienen con Laragon)
-- Node.js 20+ (solo para compilar los estilos y el JavaScript)
-- MySQL 8 (servicio de Laragon)
+## Opción A: con Laragon
 
-## Cómo levantar el proyecto
+### Requisitos
 
-1. **Iniciar MySQL** desde el panel de Laragon (botón *Iniciar todo*).
+- [Laragon](https://laragon.org/) con PHP 8.2+, Composer y MySQL 8
+- Node.js 20.19+ o 22.12+ (lo pide Vite 7; solo para compilar estilos y JavaScript)
+- Git
 
-2. **La primera vez**:
+### Pasos (solo la primera vez)
+
+1. **Clonar** el repositorio dentro de `C:\laragon\www`:
+
+   ```bash
+   cd C:\laragon\www
+   git clone https://github.com/Whoisjonatan/rsu.git
+   cd rsu
+   ```
+
+2. **Iniciar Laragon** (botón *Iniciar todo*) para que arranquen Apache y MySQL.
+
+3. **Instalar dependencias:**
 
    ```bash
    composer install
    npm install
-   php artisan migrate --seed   # crea las tablas y carga los datos iniciales
-   php artisan storage:link     # para servir las imágenes de vehículos y fotos
    ```
 
-3. **Compilar el front** (estilos y JavaScript):
+4. **Crear el archivo de configuración** y su clave:
 
    ```bash
-   npm run build     # una vez; o `npm run dev` mientras se editan vistas, para recargar al vuelo
+   copy .env.example .env        # en Git Bash: cp .env.example .env
+   php artisan key:generate
    ```
 
-4. **Abrir** `http://rsu-back.test` (el vhost de Laragon). Sin Laragon, `php artisan serve`
-   y `http://localhost:8000`. `composer dev` levanta servidor, Vite y logs a la vez.
+   El `.env.example` ya viene listo para Laragon: base de datos `rsu_reciclaje`, usuario `root`
+   sin contraseña.
 
-**Acceso de prueba:** `admin@rsu.com` / `password` (también entra con el DNI
-`10000001`). Todo el personal sembrado usa la misma clave.
+5. **Crear la base de datos y cargar los datos iniciales:**
 
-**Terminal de marcación:** `/marcacion` — pantalla pública, sin sesión iniciada, pensada para
-un equipo compartido en el punto de fichaje. El trabajador se identifica con su DNI y su clave.
+   ```bash
+   php artisan migrate --seed
+   ```
+
+   Si la base `rsu_reciclaje` no existe, Laravel pregunta si crearla: responder **yes**. Los
+   seeders cargan el ubigeo, las funciones del personal, los turnos, las zonas, el catálogo de
+   vehículos y el usuario administrador.
+
+6. **Enlazar la carpeta de imágenes** (logos, fotos del personal y de vehículos):
+
+   ```bash
+   php artisan storage:link
+   ```
+
+7. **Compilar el front:**
+
+   ```bash
+   npm run build
+   ```
+
+8. **Abrir** `http://rsu.test`. Laragon crea ese dominio solo a partir del nombre de la carpeta;
+   si no carga, *Menú › Apache › Recargar*.
+
+### Día a día
+
+- Con Laragon iniciado basta con abrir `http://rsu.test`.
+- Al editar vistas, estilos o JavaScript: `npm run dev` recarga el navegador al vuelo (si no, hay
+  que volver a ejecutar `npm run build`).
+- Sin Laragon: `composer dev` levanta a la vez el servidor (`http://localhost:8000`), Vite y los
+  logs.
+- Tras un `git pull` con cambios en la base: `php artisan migrate`.
+
+**Tareas automáticas (opcional).** Cada noche se marcan como gozadas las vacaciones que
+terminaron y se cierran las programaciones vencidas (`routes/console.php`). En desarrollo se
+pueden correr a mano con `php artisan vacations:close` y `php artisan schedulings:close`, o dejar
+`php artisan schedule:work` abierto en una terminal.
+
+## Opción B: con Docker
+
+Solo hace falta [Docker Desktop](https://www.docker.com/products/docker-desktop/). La imagen
+`whoisjonatan/rsu-app:1.0` ya trae PHP, Apache y el front compilado; la base de datos se crea y
+se llena sola la primera vez.
+
+1. **Crear los archivos de secretos** a partir de los ejemplos (no se suben a git):
+
+   ```bash
+   copy docker\app.env.example docker\app.env
+   copy docker\db.env.example docker\db.env
+   ```
+
+2. **Llenarlos:**
+   - `docker/app.env` → `APP_KEY` (generarla con `php artisan key:generate --show`) y
+     `DB_PASSWORD`.
+   - `docker/db.env` → `MYSQL_PASSWORD` (**la misma** que `DB_PASSWORD`) y
+     `MYSQL_ROOT_PASSWORD`.
+
+3. **Levantar:**
+
+   ```bash
+   docker compose up -d
+   ```
+
+   La primera vez tarda un poco: espera a MySQL, migra y carga los seeders
+   (`docker compose logs -f app` para seguirlo).
+
+| Servicio | Dirección |
+|----------|-----------|
+| Panel web | `http://localhost:8080` |
+| phpMyAdmin | `http://localhost:8081` (usuario `root` o `rsu`, con las claves de `docker/db.env`) |
+| MySQL (HeidiSQL, Workbench) | `127.0.0.1:3307` |
+
+Detener: `docker compose down`. Borrar también la base de datos: `docker compose down -v`.
+
+Ojo: MySQL toma las contraseñas de `docker/db.env` solo al crear el volumen. Si se cambian
+después, hay que borrar el volumen (`docker compose down -v`) o cambiarlas dentro de MySQL.
+
+## Acceso
+
+**Administrador:** `admin@rsu.com` / `password` (también entra con el DNI `10000001`).
+
+**Usuario con permisos limitados (opcional)**, para ver cómo cambia el menú según los permisos:
+
+```bash
+php artisan db:seed --class=TestUserSeeder    # prueba@rsu.com (DNI 10000002) / prueba123
+```
+
+**Terminal de marcación:** `/marcacion`. Pantalla pública, sin sesión iniciada, pensada para un
+equipo compartido en el punto de fichaje. El trabajador se identifica con su DNI y su clave.
+
+## Conectar la app móvil
+
+La app Android llama a `http://10.0.2.2:8000/api/`, que desde el **emulador** apunta al
+`localhost:8000` de la PC. Por eso, para probarla, el backend debe estar en el puerto 8000:
+
+```bash
+php artisan serve                      # emulador
+php artisan serve --host=0.0.0.0       # celular físico en la misma red Wi-Fi
+```
+
+Con un celular físico hay que cambiar `BASE_URL` en `api/apiClient.java` por la IP de la PC
+(por ejemplo `http://192.168.1.20:8000/api/`) y permitir el puerto 8000 en el firewall de Windows.
+
+- **Conductores:** se crean en el panel (*Usuarios*) con la función *Conductor*; entran a la app
+  con su DNI y clave.
+- **Ciudadanos:** se registran desde la propia app y eligen su zona.
 
 ## Estado
 
-Las pantallas del informe están implementadas en Blade (W01, W03–W21). El panel principal (W02) se retiró el 4/10/2026 por decisión del equipo: repetía lo que ya muestra Inicio.
+Las pantallas del informe están implementadas en Blade. El panel principal se retiró el 4/10/2026 por decisión del equipo: repetía lo que ya muestra Inicio.
 
 | Módulo | Pantallas |
 |--------|-----------|
-| Acceso | W01 · Inicio |
-| Vehículos | W03 catálogos · W04 listado · W05 ficha con imágenes |
-| Personal | W06 funciones · W07 listado · W08 ficha · W09 contratos · W10 vacaciones |
-| Asistencias | W11 terminal de marcación · W12 reporte (con exportación CSV) |
-| Zonas | W13 zonas · W14 perímetro · W15 rutas (mapas con Leaflet) |
-| Programación | W16 turnos · W17 listado · W18 ficha · W19 edición masiva · W20 calendario · W21 inicio de recorrido |
+| Acceso | Inicio de sesión · Inicio |
+| Vehículos | Catálogos · Listado · Ficha con imágenes |
+| Personal | Funciones · Listado · Ficha · Contratos · Vacaciones · Usuarios y permisos |
+| Asistencias | Terminal de marcación · Reporte (con exportación CSV) |
+| Zonas | Zonas · Perímetro · Rutas (mapas con Leaflet) |
+| Programación | Turnos · Listado · Ficha · Edición masiva · Calendario · Inicio de recorrido · Cambios y motivos · Feriados |
+| Seguimiento | Recorridos en vivo · API de la app del conductor y del ciudadano · Calificaciones |
 
 ## Decisiones técnicas
 
@@ -71,14 +186,16 @@ Las pantallas del informe están implementadas en Blade (W01, W03–W21). El pan
 | Iconos | **Lucide** (`mallardduck/blade-lucide-icons`) | Los mismos del diseño, como componentes `<x-lucide-…>` |
 | Mapas | **Leaflet** + OpenStreetMap | Sin API key ni coste |
 | Autenticación web | **Sesión por cookie** | Lo natural en Blade, con CSRF |
-| Autenticación API | **Sanctum con tokens Bearer** | La app móvil (React Native) |
+| Autenticación API | **Sanctum con tokens Bearer** | La app móvil Android |
 
 ### Un API, dos formas de entrar
 
 - Las vistas Blade usan la **sesión**. Las pocas pantallas que trabajan en vivo (consulta de
-  DNI, checklist de W18, simulación de W19, inicio de recorrido W21) llaman al mismo `/api`
-  con esa cookie: `statefulApi()` en `bootstrap/app.php` hace que Sanctum la acepte.
-- La **app móvil** entra con `POST /api/login` y manda `Authorization: Bearer …`, como antes.
+  DNI, checklist de programación, programación masiva, inicio de recorrido, recorridos en vivo) llaman
+  al mismo `/api` con esa cookie: `statefulApi()` en `bootstrap/app.php` hace que Sanctum la
+  acepte.
+- La **app móvil** entra con `POST /api/mobile/login` (DNI y clave) y manda
+  `Authorization: Bearer …`.
 
 Las reglas de negocio no se duplican: viven en los modelos, en los FormRequest y en
 `app/Services`, y las usan tanto los controladores web (`app/Http/Controllers/Web`) como los
@@ -88,8 +205,12 @@ del API (`app/Http/Controllers/Api`).
 
 - `.env` — conexión MySQL (`rsu_reciclaje`), `APP_URL`, `APP_LOCALE=es`.
 - `SANCTUM_STATEFUL_DOMAINS` — dominios cuyo JavaScript entra al API con la sesión
-  (`rsu-back.test`, `localhost:8000`…). Si se sirve desde otro dominio, añadirlo aquí.
-- `SESSION_DOMAIN=null` — así la cookie vale tanto en `rsu-back.test` como en `localhost`.
+  (`rsu.test`, `localhost:8000`…). Si se sirve desde otro dominio, añadirlo aquí; si no, las
+  pantallas en vivo devuelven 401 y mandan al login.
+- `SESSION_DOMAIN=null` — así la cookie vale tanto en `rsu.test` como en `localhost`.
+
+**Consulta de DNI (opcional).** Prellena nombres y apellidos al registrar personal. Viene
+desactivada; para usarla hace falta un token del proveedor (consultasapi):
 
 ```
 DNI_LOOKUP_DRIVER=consultasapi   # consultasapi | null (desactivado)
@@ -108,9 +229,3 @@ responde, usa una lista interna con los feriados de ley. Se puede cambiar la fue
 HOLIDAYS_FEED_URL=               # .ics de feriados; vacío = el de Google
 HOLIDAYS_FEED_TIMEOUT=8          # segundos antes de usar la lista interna
 ```
-
-## Documentación
-
-- **[`docs/GUIA-TECNICA.md`](docs/GUIA-TECNICA.md)** — cómo arrancar, el mapa del código,
-  las decisiones cerradas, las trampas descubiertas y cómo funciona cada módulo.
-- [`docs/BITACORA.md`](docs/BITACORA.md) — el detalle cronológico de cada sesión.
