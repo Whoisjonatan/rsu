@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /** Observaciones libres de la programación (W18). */
+    /** Observaciones libres de la programación. */
     public function up(): void
     {
         Schema::table('schedulings', function (Blueprint $table) {

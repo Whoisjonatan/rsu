@@ -14,7 +14,7 @@ use Illuminate\View\View;
 
 class ZoneController extends Controller
 {
-    /** W13 Zonas. */
+    /** Zonas. */
     public function index(): View
     {
         $zones = Zone::with(['district.province', 'district.department'])->withCount('coords')->orderBy('name')->get();
@@ -84,7 +84,7 @@ class ZoneController extends Controller
         ]);
     }
 
-    /** W14 Perímetro de la zona. */
+    /** Perímetro de la zona. */
     public function perimeter(Zone $zone): View
     {
         return view('zones.perimeter', [

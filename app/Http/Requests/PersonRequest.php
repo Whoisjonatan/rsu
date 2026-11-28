@@ -50,7 +50,7 @@ class PersonRequest extends FormRequest
     }
 
     /**
-     * El informe pide "validar DNI, licencia, email", y W08 lo concreta:
+     * El informe pide "validar DNI, licencia, email", y la ficha de personal lo concreta:
      * la licencia es obligatoria y debe estar vigente para la funcion Conductor.
      */
     public function after(): array
@@ -123,7 +123,7 @@ class PersonRequest extends FormRequest
     }
 
     /**
-     * Fotografía del personal (W08).
+     * Fotografía del personal.
      *
      * @return array<string, mixed>
      */

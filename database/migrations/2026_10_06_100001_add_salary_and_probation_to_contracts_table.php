@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * W09 pide el salario y, de forma opcional, el período de prueba. El
+     * Contratos pide el salario y, de forma opcional, el período de prueba. El
      * salario queda nulo en la base para los contratos que ya existían; el
      * formulario lo exige en adelante.
      */

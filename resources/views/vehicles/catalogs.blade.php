@@ -1,4 +1,4 @@
-{{-- W03 Catálogos de vehículos (los "maestros" del informe). --}}
+{{-- Catálogos de vehículos (los "maestros" del informe). --}}
 @php
     $tabs = [
         'colores' => ['Colores', 'color', 'Nuevo color', 'Editar color', 'Se almacena el código RGB de cada color.'],

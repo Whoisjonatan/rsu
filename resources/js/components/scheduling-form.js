@@ -11,7 +11,7 @@ function formatDate(iso) {
 }
 
 /**
- * W18 Programación: el formulario se envía al servidor de forma normal; este
+ * Programación: el formulario se envía al servidor de forma normal; este
  * componente solo añade lo que tiene que pasar mientras se rellena.
  *
  * - El grupo de personal carga zona, turno, vehículo, días y tripulación; el

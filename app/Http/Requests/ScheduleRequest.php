@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/** Turno (W16): nombre y rango horario, como pide el informe. */
+/** Turno: nombre y rango horario, como pide el informe. */
 class ScheduleRequest extends FormRequest
 {
     public function authorize(): bool

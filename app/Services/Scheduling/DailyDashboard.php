@@ -26,7 +26,7 @@ use Illuminate\Support\Collection;
  *   cuenta ni como completa ni como incompleta.
  *
  * La tripulación sale del recorrido del día cuando existe, porque ahí quedan
- * los reemplazos por personal de reserva hechos al iniciarlo (W21); si no,
+ * los reemplazos por personal de reserva hechos al iniciarlo; si no,
  * de la programación.
  *
  * Desde las cards se modifica la programación del día (turno, vehículo y
@@ -121,7 +121,7 @@ class DailyDashboard
             $crew = collect($crews->get($scheduling->id))->map(fn (array $member) => [
                 ...$member,
                 ...$attendance($member['user_id']),
-                // Un reemplazo de W21 no está en la programación: no se cambia desde aquí.
+                // Un reemplazo del inicio de recorrido no está en la programación: no se cambia desde aquí.
                 'replaceable' => in_array($member['user_id'], $scheduled, true),
             ]);
 

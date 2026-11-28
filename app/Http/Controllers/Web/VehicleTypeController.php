@@ -7,7 +7,7 @@ use App\Http\Requests\VehicleTypeRequest;
 use App\Models\VehicleType;
 use Illuminate\Http\RedirectResponse;
 
-/** Tipos de vehículo (pestaña de W03). */
+/** Tipos de vehículo (pestaña de Catálogos). */
 class VehicleTypeController extends Controller
 {
     public function store(VehicleTypeRequest $request): RedirectResponse

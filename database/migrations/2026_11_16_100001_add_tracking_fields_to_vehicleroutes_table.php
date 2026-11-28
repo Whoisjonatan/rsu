@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('observation', 500)->nullable()->after('block_reason');
         });
 
-        // Los ya iniciados desde el panel (W21) recuperan su inicio a partir de date_route + time_route.
+        // Los ya iniciados desde el panel recuperan su inicio a partir de date_route + time_route.
         DB::table('vehicleroutes')
             ->whereNotNull('time_route')
             ->whereIn('status', ['iniciado', 'finalizado'])

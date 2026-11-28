@@ -234,7 +234,7 @@ final class Permissions
             ...$crud(['schedulings.create', 'staffgroups.schedule'], ['schedulings.create', 'schedulings.store', 'api.schedulings.store', 'api.schedulings.defaults']),
             'api.schedulings.validate' => ['schedulings.create', 'staffgroups.schedule', 'schedulings.edit'],
             ...$crud('schedulings.bulk', ['schedulings.bulk', 'api.schedulings.bulk.validate', 'api.schedulings.bulk']),
-            // Calendario e inicio de recorrido (W20, W21).
+            // Calendario e inicio de recorrido.
             ...$crud('schedulings.calendar', [
                 'schedulings.calendar',
                 'api.vehicleroutes.index', 'api.vehicleroutes.show', 'api.vehicleroutes.summary',

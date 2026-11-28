@@ -40,7 +40,7 @@ class BrandController extends Controller
         return response()->json(null, 204);
     }
 
-    /** Logo de la marca (W03): subir, reemplazando el anterior, y eliminar. */
+    /** Logo de la marca: subir, reemplazando el anterior, y eliminar. */
     public function uploadLogo(Request $request, Brand $brand): JsonResponse
     {
         $request->validate(['logo' => ['required', ...BrandRequest::logoRules()]]);

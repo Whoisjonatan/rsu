@@ -1,6 +1,6 @@
-{{-- W07 Listado de personal. --}}
+{{-- Listado de personal. --}}
 @php
-    /** Columna VIGENCIA de W07: "Desde 01/03/2021" o "01/07 - 31/08/2026". */
+    /** Columna VIGENCIA del listado: "Desde 01/03/2021" o "01/07 - 31/08/2026". */
     $validity = function ($contract) {
         if (! $contract) {
             return '—';

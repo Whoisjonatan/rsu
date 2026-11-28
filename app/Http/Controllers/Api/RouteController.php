@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Rutas de recoleccion (W15).
+ * Rutas de recoleccion.
  *
  * Una ruta guarda solo punto de partida y fin, que es lo que pide el informe.
  * El camino real por donde pasó el vehículo NO vive aqui: son los `routepaths`

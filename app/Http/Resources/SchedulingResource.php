@@ -18,7 +18,7 @@ class SchedulingResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            // El PRG-NNNN que W17 muestra como primera columna.
+            // El PRG-NNNN que el listado muestra como primera columna.
             'code' => $this->code,
             // La programación general de la que este registro es un día.
             'general_scheduling_id' => $this->general_scheduling_id,
@@ -81,7 +81,7 @@ class SchedulingResource extends JsonResource
             'status' => $this->status,
             'staffgroup_id' => $this->staffgroup_id,
             'notes' => $this->notes,
-            // Cuantos recorridos genera y cuantos ya arrancaron: es lo que W17
+            // Cuantos recorridos genera y cuantos ya arrancaron: es lo que el listado
             // muestra en la fila sin tener que abrir la programacion.
             'routes_count' => $this->whenCounted('vehicleRoutes'),
             'started_count' => $this->when(
@@ -89,11 +89,11 @@ class SchedulingResource extends JsonResource
                 fn () => (int) $this->started_routes_count,
             ),
             // Solo cuando se consulta con ?date=: el estado del recorrido de
-            // ESE día, que es lo que pinta la columna ESTADO de W17.
+            // ESE día, que es lo que pinta la columna ESTADO del listado.
             'day_status' => $this->when(isset($this->day_status), fn () => $this->day_status),
             'day_route_id' => $this->when(isset($this->day_status), fn () => $this->day_route_id),
             'day_block_reason' => $this->when(isset($this->day_status), fn () => $this->day_block_reason),
-            // Vacaciones registradas después de programar: el aviso de W17.
+            // Vacaciones registradas después de programar: el aviso del listado.
             'vacation_conflicts' => $this->when(
                 isset($this->vacation_conflicts),
                 fn () => $this->vacation_conflicts,

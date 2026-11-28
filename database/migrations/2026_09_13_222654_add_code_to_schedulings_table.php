@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * El correlativo PRG-NNNN que W17 muestra como primera columna y con el que
- * W19 identifica cada fila al seleccionarla para la edicion masiva.
+ * El correlativo PRG-NNNN que el listado muestra como primera columna y con el que
+ * la edición masiva identifica cada fila al seleccionarla para la edicion masiva.
  *
  * Va nullable porque MySQL admite varios NULL bajo un indice unico: asi la
  * columna se puede anadir sobre datos existentes y rellenarlos despues.

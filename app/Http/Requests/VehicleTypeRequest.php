@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/** Tipo de vehículo (W03). */
+/** Tipo de vehículo. */
 class VehicleTypeRequest extends FormRequest
 {
     public function authorize(): bool

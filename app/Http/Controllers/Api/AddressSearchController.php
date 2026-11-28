@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
- * Buscador de direcciones del mapa de W14, para ubicarse antes de dibujar.
+ * Buscador de direcciones del mapa del perímetro, para ubicarse antes de dibujar.
  *
  * Usa Nominatim, el geocodificador de OpenStreetMap (el mismo proveedor del
  * mapa de fondo): sin API key. Va por el servidor y no desde el navegador

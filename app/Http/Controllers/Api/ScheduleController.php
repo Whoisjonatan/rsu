@@ -8,7 +8,7 @@ use App\Models\Schedule;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Turnos (W16): nombre y rango horario, como pide el informe.
+ * Turnos: nombre y rango horario, como pide el informe.
  */
 class ScheduleController extends Controller
 {

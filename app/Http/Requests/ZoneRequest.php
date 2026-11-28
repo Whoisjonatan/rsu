@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Zona de recolección (W13). El perímetro se guarda aparte (W14) y de él sale
+ * Zona de recolección. El perímetro se guarda aparte y de él sale
  * el área, así que no se escribe aquí. Departamento y provincia se eligen en
  * el formulario pero no se guardan: los da el distrito.
  */

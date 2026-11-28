@@ -43,7 +43,7 @@ function referencePopup({ title, lines = [], link }) {
 }
 
 /**
- * Mapa para marcar puntos, compartido por W14 (perímetro) y W15 (rutas), y
+ * Mapa para marcar puntos, compartido por el perímetro y las rutas, y
  * de solo lectura en el mapa general de zonas.
  *
  * - mode "polygon": cada clic añade un vértice del perímetro.
@@ -135,7 +135,7 @@ export default (options) => {
             }));
         },
 
-        /** Quita un vértice cualquiera, no solo el último (marcador del mapa o lista de W14). */
+        /** Quita un vértice cualquiera, no solo el último (marcador del mapa o lista del perímetro). */
         removePoint(index) {
             this.points = this.points.filter((_, position) => position !== index);
         },
@@ -147,7 +147,7 @@ export default (options) => {
         /**
          * Perímetros de zonas, con su nombre.
          *
-         * - Al dibujar (W14) son las otras zonas, en gris y no interactivas: un
+         * - Al dibujar son las otras zonas, en gris y no interactivas: un
          *   clic encima sigue añadiendo vértices, para poder trazar pegado a ellas.
          * - En el mapa general (readOnly) son el contenido: activas en verde,
          *   inactivas en gris, y un clic abre la ficha (`zone.popup`).
@@ -196,7 +196,7 @@ export default (options) => {
             polygon.openPopup();
         },
 
-        /** Busca una dirección (W14) para ir hasta ella antes de dibujar. */
+        /** Busca una dirección para ir hasta ella antes de dibujar. */
         async searchAddress() {
             const query = this.search.query.trim();
             if (query.length < 3) return;

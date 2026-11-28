@@ -9,7 +9,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Alta y edicion de una ruta (W15).
+ * Alta y edicion de una ruta.
  *
  * El informe pide "crear rutas por zonas, indicando punto de partida y fin".
  * Encima va el requisito de que no haya rutas duplicadas, que aqui se aplica

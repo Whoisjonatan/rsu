@@ -12,7 +12,7 @@ class Attendance extends Model
     /**
      * Ventana de marcacion, en minutos respecto a la hora de inicio del turno.
      *
-     * W11 describe una ventana por turno ("el turno Mañana admite marcación
+     * El terminal de marcación describe una ventana por turno ("el turno Mañana admite marcación
      * entre las 05:30 y las 06:30") y distingue Presente de Tardanza. Estos son
      * los tres parametros que la definen; cambiarlos aqui cambia la regla en el
      * terminal y el mensaje que ve el trabajador.

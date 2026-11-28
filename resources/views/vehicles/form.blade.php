@@ -1,4 +1,4 @@
-{{-- W05 Ficha de vehículo: alta y edición. --}}
+{{-- Ficha de vehículo: alta y edición. --}}
 @php
     $editing = $vehicle !== null;
     $value = fn (string $field, $default = '') => old($field, $vehicle?->{$field} ?? $default);

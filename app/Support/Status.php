@@ -28,7 +28,7 @@ class Status
             'bloqueado' => ['Bloqueado', 'red'],
             'finalizado' => ['Finalizado', 'blue'],
         ],
-        // Estado derivado de W07 (contrato y vacaciones de hoy).
+        // Estado derivado del listado de personal (contrato y vacaciones de hoy).
         'person' => [
             'activo' => ['Activo', 'green'],
             'vacaciones' => ['Vacaciones', 'blue'],
@@ -61,19 +61,19 @@ class Status
             'tarde' => ['Tardanza', 'amber'],
             'falta' => ['Ausente', 'red'],
         ],
-        // Ruta (catálogo de W15); también lo que se elige a mano en una programación.
+        // Ruta (catálogo de rutas); también lo que se elige a mano en una programación.
         'active' => [
             'activa' => ['Activa', 'green'],
             'inactiva' => ['Inactiva', 'slate'],
         ],
-        // Programación maestra (W17). "Finalizada" la pone el sistema o el botón Finalizar.
+        // Programación maestra. "Finalizada" la pone el sistema o el botón Finalizar.
         'scheduling' => [
             'activa' => ['Activa', 'green'],
             'inactiva' => ['Inactiva', 'slate'],
             'finalizada' => ['Finalizada', 'blue'],
             // Le cambiaron turno, vehículo o personal; sigue en pie como una activa.
             'reprogramada' => ['Reprogramada', 'amber'],
-            // Su recorrido está en curso (lo inició el conductor desde la app o W21).
+            // Su recorrido está en curso (lo inició el conductor desde la app o el panel).
             'iniciada' => ['Iniciada', 'live'],
         ],
     ];

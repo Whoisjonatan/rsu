@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/** Marca de vehículo (W03). La usan el API y la vista Blade. */
+/** Marca de vehículo. La usan el API y la vista Blade. */
 class BrandRequest extends FormRequest
 {
     public function authorize(): bool

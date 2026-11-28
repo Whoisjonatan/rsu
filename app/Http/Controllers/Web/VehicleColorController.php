@@ -7,7 +7,7 @@ use App\Http\Requests\VehicleColorRequest;
 use App\Models\VehicleColor;
 use Illuminate\Http\RedirectResponse;
 
-/** Colores (pestaña de W03). */
+/** Colores (pestaña de Catálogos). */
 class VehicleColorController extends Controller
 {
     public function store(VehicleColorRequest $request): RedirectResponse

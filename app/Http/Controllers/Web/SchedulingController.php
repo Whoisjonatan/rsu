@@ -22,17 +22,17 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * Programación (W17, W18), programación masiva (W19) y calendario semanal (W20).
+ * Programación, programación masiva y calendario semanal.
  *
  * Guardar una programación escribe la regla maestra y genera los recorridos
  * de cada día (ver Scheduling::saveAndSync). Las partes en vivo de estas
- * pantallas (checklist de W18, simulación de W19, inicio de recorrido W21)
+ * pantallas (checklist del formulario, simulación de la masiva, inicio de recorrido)
  * consultan el API con la sesión, para no tener dos juegos de reglas.
  */
 class SchedulingController extends Controller
 {
     /**
-     * W17 Listado de programaciones, en dos pestañas: "General" (lo que se
+     * Listado de programaciones, en dos pestañas: "General" (lo que se
      * registró, del X al Y) y "Detallada" (una fila por día).
      */
     public function index(Request $request): View
@@ -100,7 +100,7 @@ class SchedulingController extends Controller
         ]);
     }
 
-    /** W18 Nueva programación. */
+    /** Nueva programación. */
     public function create(Request $request): View
     {
         // "Programar" desde Grupos de personal llega con ?grupo=ID y lo deja elegido.
@@ -259,7 +259,7 @@ class SchedulingController extends Controller
     }
 
     /**
-     * W19 Programación masiva: todos los grupos de personal activos en un rango
+     * Programación masiva: todos los grupos de personal activos en un rango
      * de fechas. Validar y guardar van al API (BulkScheduling), que revisa el
      * lote entero y devuelve las inconsistencias grupo por grupo.
      */
@@ -275,7 +275,7 @@ class SchedulingController extends Controller
         ]);
     }
 
-    /** W20 Calendario semanal. El inicio de recorrido (W21) es un modal de esta pantalla. */
+    /** Calendario semanal. El inicio de recorrido es un modal de esta pantalla. */
     public function calendar(Request $request): View
     {
         $start = $request->filled('semana')
@@ -314,7 +314,7 @@ class SchedulingController extends Controller
     }
 
     /**
-     * Los combos de W18 y W19.
+     * Los combos del formulario y de la programación masiva.
      *
      * @return array<string, mixed>
      */

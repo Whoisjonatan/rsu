@@ -150,7 +150,7 @@ class Vehicle extends Model
     }
 
     /**
-     * Contadores por estado: la barra superior de W04 y el panel (W02).
+     * Contadores por estado: la barra superior del listado de vehículos y el panel.
      *
      * @return array{total: int, operativo: int, mantenimiento: int, baja: int}
      */

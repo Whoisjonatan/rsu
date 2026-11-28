@@ -6,7 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Color de vehículo (W03). La tabla guarda los tres canales RGB, como pide el
+ * Color de vehículo. La tabla guarda los tres canales RGB, como pide el
  * informe; el formulario Blade los captura como un código HEX y aquí se
  * convierten. El API puede seguir mandando red, green y blue sueltos.
  */

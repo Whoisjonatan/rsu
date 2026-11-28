@@ -67,7 +67,7 @@ class VehicleController extends Controller
         return response()->json(null, 204);
     }
 
-    /** Contadores de la barra superior de W04. */
+    /** Contadores de la barra superior del listado de vehículos. */
     public function summary(): JsonResponse
     {
         return response()->json(Vehicle::summary());

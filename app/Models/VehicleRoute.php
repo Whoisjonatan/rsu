@@ -171,11 +171,11 @@ class VehicleRoute extends Model
     }
 
     /**
-     * Las tres comprobaciones que el informe pide antes de iniciar (W21):
+     * Las tres comprobaciones que el informe pide antes de iniciar:
      * asistencia del personal, disponibilidad del vehiculo y que el recorrido
      * siga pendiente.
      *
-     * Devuelve el detalle, no un booleano, porque W21 no solo decide si el
+     * Devuelve el detalle, no un booleano, porque el inicio de recorrido no solo decide si el
      * boton se habilita: tambien tiene que explicar QUE falta y ofrecer el
      * reemplazo por personal de reserva de quien no marco.
      *
@@ -256,7 +256,7 @@ class VehicleRoute extends Model
     /**
      * Ocupantes que estan de vacaciones ese dia.
      *
-     * Es el badge "Vacaciones" de las tarjetas del calendario (W20). Trabaja
+     * Es el badge "Vacaciones" de las tarjetas del calendario. Trabaja
      * sobre las relaciones ya cargadas para que pintar una semana entera no
      * dispare una consulta por recorrido.
      *
@@ -316,7 +316,7 @@ class VehicleRoute extends Model
      * Deja como ocupantes al conductor y a los ayudantes de la programacion.
      *
      * Solo toca a los que siguen en "asignado": un reemplazo por personal de
-     * reserva ya registrado en W21 (status "reemplazado" + replaced_user_id)
+     * reserva ya registrado al iniciar el recorrido (status "reemplazado" + replaced_user_id)
      * no se deshace porque despues se reedite la programacion maestra.
      *
      * @param  list<int>  $helperIds
@@ -339,7 +339,7 @@ class VehicleRoute extends Model
     }
 
     /**
-     * Contadores del día: la cabecera de W20 y W21, y el panel (W02).
+     * Contadores del día: la cabecera del calendario y del inicio de recorrido, y el panel.
      *
      * @return array{date: string, programado: int, iniciado: int, bloqueado: int, finalizado: int, total: int, personal_asignado: int, personal_ausente: int}
      */

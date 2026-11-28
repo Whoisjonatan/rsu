@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * W03 Catálogos de vehículos (los "maestros" del informe): colores, marcas,
+ * Catálogos de vehículos (los "maestros" del informe): colores, marcas,
  * modelos y tipos, una pestaña cada uno. La pestaña viaja en ?tab= para que
  * se pueda enlazar y para volver a ella tras guardar.
  */

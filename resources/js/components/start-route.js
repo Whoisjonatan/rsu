@@ -11,7 +11,7 @@ function longDate(iso) {
 }
 
 /**
- * W21 Validar e iniciar recorrido: el modal que abre el calendario (W20).
+ * Validar e iniciar recorrido: el modal que abre el calendario.
  *
  * Trabaja en vivo contra el API, que es quien sabe si el recorrido puede
  * salir (readiness): asistencia del personal, vehículo disponible y que siga

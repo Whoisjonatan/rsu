@@ -1,5 +1,5 @@
 {{--
-    W11 Marcación de asistencia. Terminal compartido, sin navegación lateral y
+    Marcación de asistencia. Terminal compartido, sin navegación lateral y
     sin sesión: el trabajador se identifica con su DNI y su clave.
 --}}
 @php

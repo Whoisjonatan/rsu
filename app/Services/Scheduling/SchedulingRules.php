@@ -20,9 +20,9 @@ use Illuminate\Validation\Rule;
  * Viven fuera del FormRequest porque hay tres entradas distintas a la misma
  * validacion y ninguna puede quedarse con una copia propia:
  *
- * - el alta y la edicion de W18 (SchedulingRequest),
- * - la checklist en vivo del panel derecho de W18 (validar sin guardar),
- * - la programacion masiva de W19 (BulkScheduling), que valida N grupos en
+ * - el alta y la edicion del formulario (SchedulingRequest),
+ * - la checklist en vivo del panel derecho del formulario (validar sin guardar),
+ * - la programacion masiva (BulkScheduling), que valida N grupos en
  *   una sola peticion.
  */
 class SchedulingRules
@@ -40,7 +40,7 @@ class SchedulingRules
             'vehicle_id' => [
                 'required',
                 // Un vehiculo de baja no puede programarse; en mantenimiento
-                // tampoco, porque W21 lo bloquearia el dia del recorrido.
+                // tampoco, porque el inicio de recorrido lo bloquearia el dia del recorrido.
                 Rule::exists('vehicles', 'id')->where('status', 'operativo'),
             ],
             'schedule_id' => ['required', 'exists:schedules,id'],
@@ -327,7 +327,7 @@ class SchedulingRules
 
     /**
      * Una zona inactiva no recibe programaciones nuevas. La que ya la tenía
-     * puede seguir editándose (incluida la edición masiva de W19) mientras no
+     * puede seguir editándose (incluida la edición masiva) mientras no
      * cambie de zona.
      */
     private static function checkZone(ValidatorContract $validator, array $data, ?int $ignoreId): void

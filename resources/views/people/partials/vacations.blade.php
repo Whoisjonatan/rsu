@@ -1,4 +1,4 @@
-{{-- W10 Vacaciones. Toda solicitud entra pendiente y se aprueba o rechaza desde la tabla. --}}
+{{-- Vacaciones. Toda solicitud entra pendiente y se aprueba o rechaza desde la tabla. --}}
 @php
     $summary = $vacationSummary;
     $years = range(now()->year + 1, now()->year - 3);

@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
- * Programación masiva (W19): varios grupos de personal en un mismo rango de
+ * Programación masiva: varios grupos de personal en un mismo rango de
  * fechas, de una vez.
  *
  * Cada grupo se valida con SchedulingRules, igual que en la programación

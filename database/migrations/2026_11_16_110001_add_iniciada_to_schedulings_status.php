@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * "Iniciada": el conductor (o W21) arrancó el recorrido de la programación y
+ * "Iniciada": el conductor (o el panel) arrancó el recorrido de la programación y
  * aún no lo cierra. Sigue en pie como una activa (ocupa vehículo y personal).
  */
 return new class extends Migration

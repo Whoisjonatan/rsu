@@ -1,4 +1,4 @@
-{{-- W19 Programación masiva. Estado y llamadas al API en resources/js/components/bulk-scheduling.js. --}}
+{{-- Programación masiva. Estado y llamadas al API en resources/js/components/bulk-scheduling.js. --}}
 @php
     $catalogs = [
         'groups' => $groups->map(fn ($group) => [

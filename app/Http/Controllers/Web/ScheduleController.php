@@ -8,7 +8,7 @@ use App\Models\Schedule;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
-/** W16 Turnos. */
+/** Turnos. */
 class ScheduleController extends Controller
 {
     public function index(): View

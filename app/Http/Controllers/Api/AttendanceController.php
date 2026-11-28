@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Marcacion de asistencia (W11) y su reporte (W12). La logica esta en
+ * Marcacion de asistencia y su reporte. La logica esta en
  * AttendanceService, que comparte con las vistas Blade.
  */
 class AttendanceController extends Controller
@@ -18,7 +18,7 @@ class AttendanceController extends Controller
     public function __construct(private readonly AttendanceService $attendances) {}
 
     /**
-     * Terminal de marcacion. Es publico a proposito: W11 no tiene navegacion
+     * Terminal de marcacion. Es publico a proposito: el terminal no tiene navegacion
      * lateral, es un punto de fichaje compartido donde cada trabajador se
      * identifica con su DNI y su clave, como pide el informe.
      */
@@ -69,7 +69,7 @@ class AttendanceController extends Controller
         ]);
     }
 
-    /** Reporte por persona en un rango de fechas (pestaña "Por persona" de W12). */
+    /** Reporte por persona en un rango de fechas (pestaña "Por persona" del reporte de asistencias). */
     public function byPerson(Request $request): JsonResponse
     {
         $data = $request->validate([

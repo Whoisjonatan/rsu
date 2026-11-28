@@ -1,6 +1,6 @@
 @props(['title'])
 
-{{-- Pantallas sin barra lateral: el login (W01) y el terminal de marcación (W11). --}}
+{{-- Pantallas sin barra lateral: el login y el terminal de marcación. --}}
 <!doctype html>
 <html lang="es">
 

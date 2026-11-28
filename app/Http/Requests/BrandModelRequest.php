@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-/** Modelo de una marca (W03). */
+/** Modelo de una marca. */
 class BrandModelRequest extends FormRequest
 {
     public function authorize(): bool

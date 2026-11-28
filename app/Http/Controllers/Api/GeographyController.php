@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Catalogos geograficos que alimentan el alta de zona (W13): departamento,
+ * Catalogos geograficos que alimentan el alta de zona: departamento,
  * provincia y distrito, cada uno filtrable por el nivel de arriba.
  */
 class GeographyController extends Controller

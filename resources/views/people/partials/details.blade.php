@@ -1,4 +1,4 @@
-{{-- Pestaña "Datos personales" de W08: fotografía y ficha. --}}
+{{-- Pestaña "Datos personales" de la ficha: fotografía y ficha. --}}
 @php
     $value = fn (string $field, $default = '') => old($field, $person?->{$field} ?? $default);
     $date = fn (string $field) => old($field, $person?->{$field}?->toDateString() ?? '');

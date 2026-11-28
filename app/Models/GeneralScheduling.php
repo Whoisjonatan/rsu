@@ -13,17 +13,17 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Programación general: lo que se registra en W18 o en la masiva (W19), "del
+ * Programación general: lo que se registra en el formulario o en la masiva, "del
  * 03/11 al 30/11, Lun–Vie". No genera recorridos por sí misma: al registrarla
  * se desglosa en una programación por día (Scheduling), y cada una se
  * modifica, finaliza o elimina por separado. Esta queda como el registro de
- * lo que se pidió y agrupa sus días en la pestaña "General" de W17.
+ * lo que se pidió y agrupa sus días en la pestaña "General" del listado.
  */
 class GeneralScheduling extends Model
 {
     protected $table = 'general_schedulings';
 
-    /** Relaciones que pinta la pestaña "General" de W17. */
+    /** Relaciones que pinta la pestaña "General" del listado. */
     public const RELATIONS = ['zone', 'staffGroup', 'vehicle', 'schedule'];
 
     protected $fillable = [
@@ -92,7 +92,7 @@ class GeneralScheduling extends Model
     }
 
     /**
-     * Filtros de la pestaña "General" de W17. El rango de fechas deja las que
+     * Filtros de la pestaña "General" del listado. El rango de fechas deja las que
      * se cruzan con él en al menos un día.
      *
      * @param  array<string, mixed>  $filters

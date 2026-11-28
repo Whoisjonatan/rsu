@@ -2,7 +2,7 @@ import axios from 'axios';
 
 /**
  * Cliente del API para las pocas pantallas que consultan en vivo (DNI,
- * checklist de W18, edición masiva W19, inicio de recorrido W21).
+ * checklist de programación, edición masiva, inicio de recorrido).
  *
  * Va con la cookie de sesión de las vistas Blade, no con token: el front y el
  * API comparten dominio. Axios lee la cookie XSRF-TOKEN que deja Laravel y la

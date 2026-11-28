@@ -15,7 +15,7 @@ use Illuminate\View\View;
 
 class PersonController extends Controller
 {
-    /** W07 Listado de personal. */
+    /** Listado de personal. */
     public function index(Request $request): View
     {
         ListUrl::remember('people.index');
@@ -40,7 +40,7 @@ class PersonController extends Controller
         ]);
     }
 
-    /** W08 Ficha de personal: alta. */
+    /** Ficha de personal: alta. */
     public function create(DniLookup $lookup): View
     {
         return view('people.form', ['person' => null, 'tab' => 'datos', ...$this->formData($lookup)]);
@@ -60,7 +60,7 @@ class PersonController extends Controller
             ->with('success', "{$person->full_name} registrado. Ahora registra su contrato.");
     }
 
-    /** W08 Ficha de personal, con las pestañas de contratos (W09) y vacaciones (W10). */
+    /** Ficha de personal, con las pestañas de contratos y vacaciones. */
     public function edit(Request $request, User $person, DniLookup $lookup): View|RedirectResponse
     {
         // Un usuario del sistema (administrador, supervisor) se edita en Gestión de usuarios.
@@ -109,7 +109,7 @@ class PersonController extends Controller
         return back()->with('success', "{$person->full_name} eliminado.");
     }
 
-    /** Fotografía del personal (W08): subir y eliminar. */
+    /** Fotografía del personal: subir y eliminar. */
     public function uploadPhoto(Request $request, User $person): RedirectResponse
     {
         $request->validate(PersonRequest::photoRules(), [

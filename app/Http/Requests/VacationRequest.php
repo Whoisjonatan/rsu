@@ -9,7 +9,7 @@ use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Solicitud de vacaciones (W10), con las reglas del informe: solo personal
+ * Solicitud de vacaciones, con las reglas del informe: solo personal
  * nombrado o permanente, máximo 30 días por año y sin cruces. El estado no
  * viene en la petición: toda solicitud entra pendiente y se aprueba o
  * rechaza aparte.

@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
- * Recorridos por dia: el calendario semanal (W20) y el inicio de recorrido (W21).
+ * Recorridos por dia: el calendario semanal y el inicio de recorrido.
  *
  * Estos recorridos no se crean a mano: los genera la programacion maestra al
  * guardarse (ver Scheduling::syncVehicleRoutes). Aqui solo se consultan, se
@@ -25,7 +25,7 @@ class VehicleRouteController extends Controller
 {
     private const RELATIONS = ['vehicle', 'schedule', 'route', 'scheduling.zone', 'occupants.user.vacations', 'occupants.usertype', 'occupants.replacedUser'];
 
-    /** El calendario de W20: todos los recorridos de un rango de fechas. */
+    /** El calendario semanal: todos los recorridos de un rango de fechas. */
     public function index(Request $request): AnonymousResourceCollection
     {
         $request->validate([
@@ -54,7 +54,7 @@ class VehicleRouteController extends Controller
     }
 
     /**
-     * Detalle con la checklist de W21: el front necesita saber no solo si se
+     * Detalle con la checklist del inicio de recorrido: el front necesita saber no solo si se
      * puede iniciar, sino qué falta y a quién hay que reemplazar.
      */
     public function show(VehicleRoute $vehicleroute): JsonResponse
@@ -89,7 +89,7 @@ class VehicleRouteController extends Controller
 
     /**
      * "Las programaciones cuyos turnos sí puedan iniciar el recorrido deben
-     * cambiar de estado a iniciado" — en plural. W21 trabaja sobre un día y un
+     * cambiar de estado a iniciado" — en plural. El inicio de recorrido trabaja sobre un día y un
      * turno completos, así que se arrancan de golpe los que estén listos y se
      * devuelve el motivo de los que no.
      */
@@ -159,7 +159,7 @@ class VehicleRouteController extends Controller
         $reserves = $vehicleroute->availableReserves((int) $data['usertype_id']);
         $date = $vehicleroute->date_route->toDateString();
 
-        // W21 los lista como "Salas Mendoza, Rosa · presente 06:04 a. m.": sin
+        // El inicio de recorrido los lista como "Salas Mendoza, Rosa · presente 06:04 a. m.": sin
         // la hora de marcación no se puede elegir con criterio entre dos.
         $marks = Attendance::query()
             ->whereIn('user_id', $reserves->pluck('id'))
@@ -182,7 +182,7 @@ class VehicleRouteController extends Controller
     }
 
     /**
-     * Cambia a un ocupante por personal de reserva (W21).
+     * Cambia a un ocupante por personal de reserva.
      *
      * El saliente no se borra: queda en "reemplazado" con replaced_user_id
      * apuntando a quien entró, para que después se sepa qué pasó ese día.
@@ -285,7 +285,7 @@ class VehicleRouteController extends Controller
         return response()->json(['data' => new VehicleRouteResource($vehicleroute->load(self::RELATIONS))]);
     }
 
-    /** Contadores del día para la cabecera de W20 y W21, y para el panel (W02). */
+    /** Contadores del día para la cabecera del calendario y del inicio de recorrido, y para el panel. */
     public function summary(Request $request): JsonResponse
     {
         $date = $request->filled('date')

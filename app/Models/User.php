@@ -177,7 +177,7 @@ class User extends Authenticatable
 
     /**
      * Los turnos en que sale ese día: los de los recorridos donde va como
-     * ocupante (ahí están la programación y los reemplazos hechos en W21),
+     * ocupante (ahí están la programación y los reemplazos hechos al iniciar el recorrido),
      * sin las programaciones desactivadas.
      *
      * @return Collection<int, Schedule>
@@ -211,7 +211,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Columna ESTADO de W07: es un estado derivado del contrato y las
+     * Columna ESTADO del listado de personal: es un estado derivado del contrato y las
      * vacaciones de hoy, no la columna `status` de la tabla.
      */
     public function operationalStatus(?string $date = null): string
@@ -235,7 +235,7 @@ class User extends Authenticatable
     }
 
     /**
-     * El informe exige validar la licencia; W08 avisa "licencia no vigente".
+     * El informe exige validar la licencia; la ficha avisa "licencia no vigente".
      * Un conductor sin licencia vigente no puede ser programado.
      */
     public function hasValidLicense(?string $date = null): bool
@@ -255,8 +255,8 @@ class User extends Authenticatable
 
     /**
      * Login y terminal de marcación: el mismo campo acepta correo o DNI,
-     * porque el personal marca asistencia con DNI y clave (W11) y la maqueta
-     * usa un único campo "Usuario" (W01).
+     * porque el personal marca asistencia con DNI y clave y la maqueta
+     * usa un único campo "Usuario".
      */
     public static function findForLogin(string $username): ?self
     {
@@ -272,7 +272,7 @@ class User extends Authenticatable
         return $query->whereHas('usertype', fn (Builder $q) => $q->systemUsers());
     }
 
-    /** Personal operativo: todos menos los usuarios del sistema (Personal, W07). */
+    /** Personal operativo: todos menos los usuarios del sistema (listado de Personal). */
     public function scopeStaff(Builder $query): Builder
     {
         return $query->where(fn (Builder $q) => $q
@@ -342,7 +342,7 @@ class User extends Authenticatable
         return $others ? null : 'Es el único administrador activo: el sistema no puede quedarse sin uno.';
     }
 
-    /** URL pública de la foto (W08), o null si no tiene. */
+    /** URL pública de la foto, o null si no tiene. */
     protected function photoUrl(): Attribute
     {
         return Attribute::get(fn () => $this->profile_photo_path
@@ -352,7 +352,7 @@ class User extends Authenticatable
 
     /**
      * "Solo personal nombrado y a contrato permanente" puede registrar
-     * vacaciones (W10).
+     * vacaciones.
      */
     public function isVacationEligible(): bool
     {
@@ -363,7 +363,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Filtros del listado de personal (W07). Los comparten el API y la vista
+     * Filtros del listado de personal. Los comparten el API y la vista
      * Blade, así los dos filtran exactamente igual.
      *
      * @param  array<string, mixed>  $filters
@@ -384,7 +384,7 @@ class User extends Authenticatable
             })
             ->when(filled($filters['usertype_id'] ?? null), fn (Builder $q) => $q
                 ->where('usertype_id', (int) $filters['usertype_id']))
-            // Por slug ("conductor", "ayudante"): los selectores de W18 saben
+            // Por slug ("conductor", "ayudante"): los selectores del formulario de programación saben
             // qué función necesitan, pero no el id que le tocó a esa función.
             ->when(filled($filters['usertype_slug'] ?? null), fn (Builder $q) => $q
                 ->ofFunction((string) $filters['usertype_slug']))
@@ -392,7 +392,7 @@ class User extends Authenticatable
                 ->whereHas('contracts', fn (Builder $c) => $c
                     ->where('type', (string) $filters['contract_type'])
                     ->activeOn($today)))
-            // "Estado" aquí es el derivado de W07, no la columna `status`.
+            // "Estado" aquí es el derivado del listado de personal, no la columna `status`.
             ->when(filled($filters['state'] ?? null), function (Builder $q) use ($filters, $today) {
                 match ((string) $filters['state']) {
                     'activo' => $q->where('status', 'activo')
@@ -410,7 +410,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Contadores de la barra superior de W07.
+     * Contadores de la barra superior del listado de personal.
      *
      * @return array{total: int, con_contrato: int, de_vacaciones: int}
      */

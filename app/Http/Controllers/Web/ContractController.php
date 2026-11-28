@@ -8,7 +8,7 @@ use App\Models\Contract;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 
-/** W09 Contratos del personal (pestaña de la ficha). */
+/** Contratos del personal (pestaña de la ficha). */
 class ContractController extends Controller
 {
     public function store(ContractRequest $request, User $person): RedirectResponse

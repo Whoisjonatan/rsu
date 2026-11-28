@@ -10,7 +10,7 @@ use App\Models\VehicleType;
 use Illuminate\Database\Seeder;
 
 /**
- * Maestros de vehiculos (W03) y la flota de ejemplo del listado (W04).
+ * Maestros de vehiculos y la flota de ejemplo del listado.
  */
 class VehicleCatalogSeeder extends Seeder
 {

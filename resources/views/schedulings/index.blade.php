@@ -1,4 +1,4 @@
-{{-- W17 Listado de programaciones: pestaña General (lo registrado) y Detallada (un día por fila). --}}
+{{-- Listado de programaciones: pestaña General (lo registrado) y Detallada (un día por fila). --}}
 @php
     /*
      * En la Detallada, debajo del estado de la programación va el de su
@@ -45,7 +45,7 @@
             : ($total === 1 ? "La única programación individual registrada no es {$rangeLabel}" : "Ninguna de las {$total} programaciones individuales es {$rangeLabel}"))
         : 'No hay programaciones que coincidan con los filtros';
 
-    // Vacaciones registradas DESPUÉS de programar: las validaciones de W18
+    // Vacaciones registradas DESPUÉS de programar: las validaciones del formulario
     // corren al guardar, así que sin este aviso la programación seguiría en pie.
     $alerts = $isGeneral ? collect() : $rows->getCollection()->flatMap(fn ($row) => collect($row->vacation_conflicts ?? [])->map(fn ($conflict) => [
         'code' => $row->code,

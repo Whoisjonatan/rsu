@@ -58,7 +58,7 @@ class MobileController extends Controller
      * Detalle de una programación del conductor con la asistencia de toda la
      * tripulación en el turno de ese día. El recorrido solo se puede iniciar
      * hoy, si sigue "programado" y si todos marcaron entrada (presente o
-     * tarde), igual que en W21.
+     * tarde), igual que en el inicio de recorrido del panel.
      */
     public function scheduling(Request $request, Scheduling $scheduling): JsonResponse
     {
@@ -102,7 +102,7 @@ class MobileController extends Controller
     // ------------------------------------------------------------ Recorrido en curso
 
     /**
-     * Inicia el recorrido del día desde la app. Exige lo mismo que W21
+     * Inicia el recorrido del día desde la app. Exige lo mismo que el inicio de recorrido del panel
      * (personal completo, vehículo operativo, recorrido programado) y además
      * que sea la fecha del recorrido.
      */
@@ -371,7 +371,7 @@ class MobileController extends Controller
     /**
      * Conductor y ayudantes con su asistencia en el turno de esa fecha. Si el
      * recorrido ya existe se usan sus ocupantes, que incluyen los reemplazos
-     * hechos en W21; si no, el personal de la programación.
+     * hechos al iniciar el recorrido; si no, el personal de la programación.
      *
      * @return list<array<string, mixed>>
      */

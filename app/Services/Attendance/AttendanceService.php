@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Marcación de asistencia (W11) y su reporte (W12).
+ * Marcación de asistencia y su reporte.
  *
  * Vive aquí y no en un controlador porque la usan dos: el API (la app móvil)
  * y las vistas Blade del panel. Devuelve arreglos simples; cada controlador
@@ -188,10 +188,10 @@ class AttendanceService
     }
 
     /**
-     * Reporte por persona en un rango de fechas (pestaña "Por persona" de W12).
+     * Reporte por persona en un rango de fechas (pestaña "Por persona" del reporte de asistencias).
      *
      * Los días hábiles del rango sin marcación se devuelven como ausentes, que
-     * es lo que W12 muestra con un guion en la hora.
+     * es lo que el reporte muestra con un guion en la hora.
      *
      * @return array{person: array<string, mixed>, data: list<array<string, mixed>>, summary: array<string, int>}
      */

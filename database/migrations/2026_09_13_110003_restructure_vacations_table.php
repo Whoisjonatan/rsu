@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * W10 muestra varios períodos de vacaciones por año (2025 aparece dos veces,
+     * Vacaciones muestra varios períodos de vacaciones por año (2025 aparece dos veces,
      * 15 días cada uno) con su propio estado. La tabla original guardaba un solo
      * rango con scheduled_days/pending_days por fila, que no representa eso:
      * ahora cada fila es un período y los totales del año se calculan sumando.

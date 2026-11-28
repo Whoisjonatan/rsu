@@ -1,4 +1,4 @@
-{{-- W20 Calendario semanal, con el modal de inicio de recorrido (W21). --}}
+{{-- Calendario semanal, con el modal de inicio de recorrido. --}}
 @php
     /*
      * Estados que pinta la tarjeta. "vacaciones" no existe en la tabla: se

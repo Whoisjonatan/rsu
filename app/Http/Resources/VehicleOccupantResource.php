@@ -7,7 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * El personal de una salida. "reemplazado" marca al saliente y guarda en
- * replaced_user_id quién entró en su lugar, que es lo que W21 necesita mostrar.
+ * replaced_user_id quién entró en su lugar, que es lo que el inicio de recorrido necesita mostrar.
  *
  * @mixin \App\Models\VehicleOccupant
  */

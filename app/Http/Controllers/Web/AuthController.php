@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
- * W01 Inicio de sesión del panel web, con sesión por cookie.
+ * Inicio de sesión del panel web, con sesión por cookie.
  *
  * El API conserva su propio login por token (Api\AuthController) para la app
  * móvil. Al panel solo entran los usuarios del sistema (Administrador y

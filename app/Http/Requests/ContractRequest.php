@@ -10,7 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Contrato del personal (W09), con las reglas de contratación del informe.
+ * Contrato del personal, con las reglas de contratación del informe.
  * Lo usan el API (people/{person}/contracts) y la ficha Blade.
  */
 class ContractRequest extends FormRequest

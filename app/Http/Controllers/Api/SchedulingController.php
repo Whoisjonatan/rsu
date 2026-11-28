@@ -19,11 +19,11 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Validation\Rule;
 
 /**
- * Programacion maestra (W17, W18).
+ * Programacion maestra.
  *
  * Guardar una programacion hace dos cosas: escribe la regla en "schedulings" y
  * genera los recorridos de cada dia en "vehicleroutes", que es lo que leen el
- * calendario (W20) y el inicio de recorrido (W21).
+ * calendario y el inicio de recorrido.
  */
 class SchedulingController extends Controller
 {
@@ -42,7 +42,7 @@ class SchedulingController extends Controller
             ->paginate($request->integer('per_page', 15))
             ->withQueryString();
 
-        // La columna ESTADO de W17 es el estado del recorrido de ese día.
+        // La columna ESTADO del listado es el estado del recorrido de ese día.
         if ($request->filled('date')) {
             Scheduling::attachDayStatus($schedulings->getCollection(), $request->date('date')->format('Y-m-d'));
         }
@@ -111,7 +111,7 @@ class SchedulingController extends Controller
     }
 
     /**
-     * Valida sin guardar: es la checklist viva del panel derecho de W18, que
+     * Valida sin guardar: es la checklist viva del panel derecho del formulario de programación, que
      * se actualiza mientras el usuario elige y no al pulsar "Programar".
      *
      * Reutiliza el mismo SchedulingRequest, asi que no hay dos juegos de
@@ -120,7 +120,7 @@ class SchedulingController extends Controller
     public function validateDraft(Request $request): JsonResponse
     {
         // A proposito NO se usa SchedulingRequest: un FormRequest aborta con
-        // 422 al primer fallo y W18 necesita las cuatro filas a la vez, tres
+        // 422 al primer fallo y el formulario necesita las cuatro filas a la vez, tres
         // en verde y una en ambar. Aqui siempre se responde 200 con el estado
         // de cada una.
         $data = $request->all();
@@ -172,7 +172,7 @@ class SchedulingController extends Controller
             'occurrences' => count(SchedulingRules::occurrenceDates($data)),
             // Los feriados que caen en un día marcado: explican por qué salen menos recorridos.
             'holidays' => $this->holidaysSkipped($data),
-            // W18 avisa de que los días se sumarán a esta general en vez de crear otra.
+            // El formulario avisa de que los días se sumarán a esta general en vez de crear otra.
             'merge' => $target ? (fn (array $merged) => [
                 'code' => $target->code,
                 'start_date' => $merged['start_date'],
@@ -216,7 +216,7 @@ class SchedulingController extends Controller
     }
 
     /**
-     * Programación masiva (W19), "Validar disponibilidad": el resultado de la
+     * Programación masiva, "Validar disponibilidad": el resultado de la
      * validación general, grupo por grupo, sin guardar nada.
      */
     public function bulkValidate(Request $request): JsonResponse
@@ -227,7 +227,7 @@ class SchedulingController extends Controller
     }
 
     /**
-     * Programación masiva (W19), guardar. Se vuelve a validar todo: si queda
+     * Programación masiva, guardar. Se vuelve a validar todo: si queda
      * una sola inconsistencia no se guarda nada y se devuelve el resultado
      * para corregirla.
      */
@@ -266,7 +266,7 @@ class SchedulingController extends Controller
     }
 
     /**
-     * Edicion masiva (W19): aplica los mismos cambios a varias programaciones.
+     * Edicion masiva: aplica los mismos cambios a varias programaciones.
      *
      * La pantalla lo dice con todas las letras: "el sistema rechazará las filas
      * que incumplan una validación y aplicará el resto". Por eso cada fila se
@@ -274,7 +274,7 @@ class SchedulingController extends Controller
      * pasaron en vez de abortar el lote entero.
      *
      * Con `dry_run` no escribe nada: solo dice qué pasaria. Es lo que alimenta
-     * el aviso previo de W19 ("2 programaciones quedarán duplicadas en turno y
+     * el aviso previo de la edición masiva ("2 programaciones quedarán duplicadas en turno y
      * vehículo"), que tiene que salir ANTES de pulsar "Aplicar cambios".
      */
     public function bulkUpdate(Request $request): JsonResponse
@@ -283,7 +283,7 @@ class SchedulingController extends Controller
             'ids' => ['required', 'array', 'min:1'],
             'ids.*' => ['integer', 'exists:schedulings,id'],
             'dry_run' => ['sometimes', 'boolean'],
-            // Solo los campos que W19 ofrece cambiar.
+            // Solo los campos que la edición masiva ofrece cambiar.
             'changes' => ['required', 'array', 'min:1'],
             'changes.schedule_id' => ['sometimes', 'exists:schedules,id'],
             'changes.vehicle_id' => ['sometimes', Rule::exists('vehicles', 'id')->where('status', 'operativo')],
@@ -379,7 +379,7 @@ class SchedulingController extends Controller
         return $count.' '.($count === 1 ? $singular : $plural);
     }
 
-    /** Contadores de la barra superior de W17. */
+    /** Contadores de la barra superior del listado de programaciones. */
     public function summary(): JsonResponse
     {
         return response()->json(Scheduling::summary());

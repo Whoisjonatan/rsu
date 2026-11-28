@@ -1,4 +1,4 @@
-{{-- W18 Nueva programación (y edición individual). --}}
+{{-- Nueva programación (y edición individual). --}}
 @php
     $value = fn (string $field, $default = '') => (string) old($field, $scheduling?->{$field} ?? $default);
     $fieldClass = fn (string $field) => $errors->has($field) ? 'field field-error' : 'field';

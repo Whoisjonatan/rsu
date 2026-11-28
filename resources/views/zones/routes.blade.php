@@ -1,4 +1,4 @@
-{{-- W15 Rutas de la zona. --}}
+{{-- Rutas de la zona. --}}
 @php
     // Solo las que tienen los dos extremos: media pareja desplazaría todas las
     // siguientes y saldrían cruzadas en la vista general.

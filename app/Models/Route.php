@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 class Route extends Model
 {
     /**
-     * Guarda la ruta y sus zonas juntas (W15): una ruta pertenece al menos a
+     * Guarda la ruta y sus zonas juntas: una ruta pertenece al menos a
      * una zona, así que no debe quedar a medias.
      *
      * @param  array<string, mixed>  $data  Lo validado por RouteRequest, con zone_ids.

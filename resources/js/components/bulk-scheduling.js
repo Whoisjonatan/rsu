@@ -10,7 +10,7 @@ function formatDate(iso) {
 }
 
 /**
- * W19 Programación masiva: los grupos de personal activos en un rango de fechas.
+ * Programación masiva: los grupos de personal activos en un rango de fechas.
  *
  * - Los feriados del rango salen marcados: no se programan. Desmarcar uno lo
  *   trabaja aunque sea feriado.

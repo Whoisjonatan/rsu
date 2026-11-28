@@ -8,7 +8,7 @@ use App\Models\Brand;
 use Illuminate\Http\RedirectResponse;
 
 /**
- * Marcas (pestaña de W03). El logo viaja en el mismo formulario que la ficha:
+ * Marcas (pestaña de Catálogos). El logo viaja en el mismo formulario que la ficha:
  * se elige, se ve la vista previa y se guarda todo junto.
  */
 class BrandController extends Controller

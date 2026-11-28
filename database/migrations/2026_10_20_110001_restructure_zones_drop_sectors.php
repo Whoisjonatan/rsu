@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * W13: el sector ya no se usa, así que se va con su tabla. La zona gana un
+     * Zonas: el sector ya no se usa, así que se va con su tabla. La zona gana un
      * estado y los residuos promedio. El área deja de escribirse a mano: se
      * calcula del perímetro (Zone::replaceCoords), por eso se recalcula aquí
      * para las zonas que ya tienen uno y se vacía en las que no.

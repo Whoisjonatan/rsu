@@ -38,7 +38,7 @@ Route::middleware('guest')->group(function () {
     Route::post('login', [AuthController::class, 'store']);
 });
 
-// Terminal de marcación (W11): público a propósito. Es un punto de fichaje
+// Terminal de marcación: público a propósito. Es un punto de fichaje
 // compartido donde el trabajador se identifica con su DNI y su clave.
 Route::get('marcacion', [AttendanceController::class, 'terminal'])->name('attendances.terminal');
 Route::post('marcacion', [AttendanceController::class, 'mark'])
@@ -48,13 +48,13 @@ Route::post('marcacion', [AttendanceController::class, 'mark'])
 Route::middleware(['auth', 'permission'])->group(function () {
     Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
 
-    // El panel (W02) se retiró: la raíz lleva a Inicio.
+    // El panel se retiró: la raíz lleva a Inicio.
     Route::redirect('/', '/inicio');
     Route::get('inicio', [HomeController::class, 'welcome'])->name('welcome');
     // Monitoreo diario de las programaciones: completas, incompletas y personal faltante.
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Catálogos de vehículos (W03): cuatro pestañas en una sola pantalla.
+    // Catálogos de vehículos: cuatro pestañas en una sola pantalla.
     Route::get('vehiculos/catalogos', [VehicleCatalogController::class, 'index'])->name('vehicle-catalogs.index');
     Route::prefix('vehiculos/catalogos')->group(function () {
         Route::post('marcas', [BrandController::class, 'store'])->name('brands.store');
@@ -74,7 +74,7 @@ Route::middleware(['auth', 'permission'])->group(function () {
         Route::delete('colores/{vehiclecolor}', [VehicleColorController::class, 'destroy'])->name('vehiclecolors.destroy');
     });
 
-    // Vehículos (W04, W05) y sus imágenes.
+    // Vehículos y sus imágenes.
     Route::get('vehiculos', [VehicleController::class, 'index'])->name('vehicles.index');
     Route::get('vehiculos/nuevo', [VehicleController::class, 'create'])->name('vehicles.create');
     Route::post('vehiculos', [VehicleController::class, 'store'])->name('vehicles.store');
@@ -85,13 +85,13 @@ Route::middleware(['auth', 'permission'])->group(function () {
     Route::put('vehiculos/{vehicle}/imagenes/{image}/perfil', [VehicleImageController::class, 'setProfile'])->name('vehicles.images.profile');
     Route::delete('vehiculos/{vehicle}/imagenes/{image}', [VehicleImageController::class, 'destroy'])->name('vehicles.images.destroy');
 
-    // Funciones del personal (W06).
+    // Funciones del personal.
     Route::get('personal/funciones', [UserTypeController::class, 'index'])->name('usertypes.index');
     Route::post('personal/funciones', [UserTypeController::class, 'store'])->name('usertypes.store');
     Route::put('personal/funciones/{usertype}', [UserTypeController::class, 'update'])->name('usertypes.update');
     Route::delete('personal/funciones/{usertype}', [UserTypeController::class, 'destroy'])->name('usertypes.destroy');
 
-    // Personal (W07, W08), su foto, contratos (W09) y vacaciones (W10).
+    // Personal, su foto, contratos y vacaciones.
     Route::get('personal', [PersonController::class, 'index'])->name('people.index');
     Route::get('personal/nuevo', [PersonController::class, 'create'])->name('people.create');
     Route::post('personal', [PersonController::class, 'store'])->name('people.store');
@@ -113,10 +113,10 @@ Route::middleware(['auth', 'permission'])->group(function () {
     Route::patch('personal/{person}/vacaciones/{vacation}/rechazar', [VacationController::class, 'reject'])->name('vacations.reject');
     Route::delete('personal/{person}/vacaciones/{vacation}', [VacationController::class, 'destroy'])->name('vacations.destroy');
 
-    // Reporte de asistencias (W12).
+    // Reporte de asistencias.
     Route::get('asistencias', [AttendanceController::class, 'report'])->name('attendances.report');
 
-    // Zonas (W13), su perímetro (W14, del que sale el área) y rutas (W15).
+    // Zonas, su perímetro (del que sale el área) y rutas.
     Route::get('zonas', [ZoneController::class, 'index'])->name('zones.index');
     Route::get('zonas/mapa', [ZoneController::class, 'map'])->name('zones.map');
     Route::post('zonas', [ZoneController::class, 'store'])->name('zones.store');
@@ -130,7 +130,7 @@ Route::middleware(['auth', 'permission'])->group(function () {
     Route::put('rutas/{route}', [RouteController::class, 'update'])->name('routes.update');
     Route::delete('rutas/{route}', [RouteController::class, 'destroy'])->name('routes.destroy');
 
-    // Turnos (W16).
+    // Turnos.
     Route::get('turnos', [ScheduleController::class, 'index'])->name('schedules.index');
     Route::post('turnos', [ScheduleController::class, 'store'])->name('schedules.store');
     Route::put('turnos/{schedule}', [ScheduleController::class, 'update'])->name('schedules.update');
@@ -152,8 +152,8 @@ Route::middleware(['auth', 'permission'])->group(function () {
     Route::put('feriados/{holiday}', [HolidayController::class, 'update'])->name('holidays.update');
     Route::delete('feriados/{holiday}', [HolidayController::class, 'destroy'])->name('holidays.destroy');
 
-    // Programación (W17, W18), edición masiva (W19) y calendario semanal (W20).
-    // El inicio de recorrido (W21) es un modal del calendario que trabaja
+    // Programación, edición masiva y calendario semanal.
+    // El inicio de recorrido es un modal del calendario que trabaja
     // contra el API: valida, reemplaza personal e inicia en vivo.
     Route::get('programacion', [SchedulingController::class, 'index'])->name('schedulings.index');
     Route::get('programacion/calendario', [SchedulingController::class, 'calendar'])->name('schedulings.calendar');
@@ -164,7 +164,7 @@ Route::middleware(['auth', 'permission'])->group(function () {
     Route::put('programacion/{scheduling}', [SchedulingController::class, 'update'])->whereNumber('scheduling')->name('schedulings.update');
     Route::delete('programacion/{scheduling}', [SchedulingController::class, 'destroy'])->whereNumber('scheduling')->name('schedulings.destroy');
     Route::patch('programacion/{scheduling}/finalizar', [SchedulingController::class, 'finish'])->whereNumber('scheduling')->name('schedulings.finish');
-    // La programación general entera (pestaña General de W17): todos sus días a la vez.
+    // La programación general entera (pestaña General del listado): todos sus días a la vez.
     Route::delete('programacion/general/{general}', [SchedulingController::class, 'destroyGeneral'])->whereNumber('general')->name('schedulings.general.destroy');
     Route::patch('programacion/general/{general}/finalizar', [SchedulingController::class, 'finishGeneral'])->whereNumber('general')->name('schedulings.general.finish');
 

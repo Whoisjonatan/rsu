@@ -1,4 +1,4 @@
-{{-- W08 Ficha de personal, con las pestañas de W09 (contratos) y W10 (vacaciones). --}}
+{{-- Ficha de personal, con las pestañas de contratos y vacaciones. --}}
 @php
     $tabs = ['datos' => 'Datos personales', 'contratos' => 'Contratos', 'vacaciones' => 'Vacaciones'];
     // En la edición, solo las pestañas que permiten los permisos del usuario.

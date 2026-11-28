@@ -9,7 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 /**
- * Imágenes de un vehículo ya registrado (W05): subir, marcar la de perfil y
+ * Imágenes de un vehículo ya registrado: subir, marcar la de perfil y
  * eliminar. Durante el alta las fotos viajan junto con la ficha.
  */
 class VehicleImageController extends Controller

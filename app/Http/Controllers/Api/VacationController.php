@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Vacaciones del personal (W10). Anidado bajo /people/{person}/vacations.
+ * Vacaciones del personal. Anidado bajo /people/{person}/vacations.
  * Las reglas del informe están en VacationRequest; toda solicitud entra
  * pendiente y se aprueba o rechaza con approve/reject.
  */

@@ -16,16 +16,16 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
-/** Marcación de asistencia (W11) y su reporte (W12). */
+/** Marcación de asistencia y su reporte. */
 class AttendanceController extends Controller
 {
-    /** Filas por página en la tabla del reporte (W12). */
+    /** Filas por página en la tabla del reporte. */
     private const PER_PAGE = 9;
 
     public function __construct(private readonly AttendanceService $attendances) {}
 
     /**
-     * W11 Terminal de marcación. Es un equipo compartido, sin navegación
+     * Terminal de marcación. Es un equipo compartido, sin navegación
      * lateral y sin sesión iniciada: el trabajador se identifica con su DNI
      * y su clave en el propio formulario.
      */
@@ -54,7 +54,7 @@ class AttendanceController extends Controller
         return redirect()->route('attendances.terminal')->with('marking', $result);
     }
 
-    /** W12 Reporte de asistencias, por persona o por fecha. */
+    /** Reporte de asistencias, por persona o por fecha. */
     public function report(Request $request): View|StreamedResponse
     {
         $tab = $request->query('tab') === 'fecha' ? 'fecha' : 'persona';

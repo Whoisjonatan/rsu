@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Zonas de recoleccion (W13). El perimetro y las rutas se manejan aparte.
+ * Zonas de recoleccion. El perimetro y las rutas se manejan aparte.
  */
 class ZoneController extends Controller
 {
@@ -56,7 +56,7 @@ class ZoneController extends Controller
         return response()->json(null, 204);
     }
 
-    /** Perimetro de la zona (W14): la lista completa de vertices (ver Zone::replaceCoords). */
+    /** Perimetro de la zona: la lista completa de vertices (ver Zone::replaceCoords). */
     public function saveCoords(Request $request, Zone $zone): JsonResponse
     {
         $data = $request->validate(Zone::coordsRules());
@@ -71,8 +71,8 @@ class ZoneController extends Controller
     }
 
     /**
-     * Con qué zonas se cruza un perímetro sin guardarlo: el aviso en vivo de
-     * W14 mientras se dibuja. Ver Zone::overlapsFor().
+     * Con qué zonas se cruza un perímetro sin guardarlo: el aviso en vivo del
+     * mapa del perímetro mientras se dibuja. Ver Zone::overlapsFor().
      */
     public function overlaps(Request $request, Zone $zone): JsonResponse
     {

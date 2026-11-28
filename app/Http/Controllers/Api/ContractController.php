@@ -9,7 +9,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Contratos del personal (W09). Anidado bajo /people/{person}/contracts.
+ * Contratos del personal. Anidado bajo /people/{person}/contracts.
  * Las reglas de contratación están en ContractRequest.
  */
 class ContractController extends Controller

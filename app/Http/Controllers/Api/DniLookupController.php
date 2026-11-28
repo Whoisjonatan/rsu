@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Consulta de DNI para prellenar la ficha de personal (W08).
+ * Consulta de DNI para prellenar la ficha de personal.
  *
  * Es un enriquecimiento opcional: si el driver no esta configurado el front
  * ni siquiera muestra el boton, y el alta manual funciona igual.

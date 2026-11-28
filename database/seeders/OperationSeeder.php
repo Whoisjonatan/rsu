@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Funciones del personal (W06), turnos (W16) y el usuario administrador. Las
+ * Funciones del personal, turnos y el usuario administrador. Las
  * zonas van en ZoneSeeder; el personal se registra desde el sistema.
  */
 class OperationSeeder extends Seeder

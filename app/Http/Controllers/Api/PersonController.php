@@ -60,13 +60,13 @@ class PersonController extends Controller
         return response()->json(null, 204);
     }
 
-    /** Contadores de la barra superior de W07. */
+    /** Contadores de la barra superior del listado de personal. */
     public function summary(): JsonResponse
     {
         return response()->json(User::staffSummary());
     }
 
-    /** Fotografía del personal (W08): subir y eliminar. */
+    /** Fotografía del personal: subir y eliminar. */
     public function uploadPhoto(Request $request, User $person): JsonResponse
     {
         $request->validate(PersonRequest::photoRules());

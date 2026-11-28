@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * W15 Rutas de la zona. Una ruta guarda solo su punto de partida y de fin,
+ * Rutas de la zona. Una ruta guarda solo su punto de partida y de fin,
  * que es lo que pide el informe.
  */
 class RouteController extends Controller

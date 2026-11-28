@@ -16,8 +16,8 @@ class AuthController extends Controller
 {
     /**
      * Login del panel web. Acepta correo o DNI en el mismo campo, porque el
-     * personal marca asistencia con DNI y clave (W11) y la maqueta usa un
-     * unico campo "Usuario" (W01).
+     * personal marca asistencia con DNI y clave y la maqueta usa un
+     * unico campo "Usuario".
      */
     public function login(Request $request): JsonResponse
     {

@@ -1,6 +1,6 @@
 /**
- * Alta, edición y baja en modales: el patrón de los catálogos (W03, W06,
- * W13, W16...). El formulario es HTML normal que se envía al servidor; Alpine
+ * Alta, edición y baja en modales: el patrón de los catálogos
+ * (funciones, zonas, turnos...). El formulario es HTML normal que se envía al servidor; Alpine
  * solo abre el modal, lo rellena y elige la URL.
  *
  * Si el servidor rechaza la validación, Laravel redirige de vuelta con los

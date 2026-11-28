@@ -1,6 +1,6 @@
 {{--
     Los dos catálogos de `usertypes` (ver UserTypeController):
-    W06 Funciones del personal y Gestión de usuarios › Tipos de usuario.
+    Funciones del personal y Gestión de usuarios › Tipos de usuario.
 --}}
 @php
     $system = $kind === \App\Models\UserType::KIND_SYSTEM;

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * W09 lista los contratos por "N.° CONTRATO" y su alta pide el regimen.
+     * Contratos lista los contratos por "N.° CONTRATO" y su alta pide el regimen.
      */
     public function up(): void
     {

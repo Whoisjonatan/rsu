@@ -1,4 +1,4 @@
-{{-- W16 Turnos. --}}
+{{-- Turnos. --}}
 @php
     $hhmm = fn ($time) => substr((string) $time, 0, 5);
 

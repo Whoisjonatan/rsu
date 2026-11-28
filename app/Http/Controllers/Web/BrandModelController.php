@@ -7,7 +7,7 @@ use App\Http\Requests\BrandModelRequest;
 use App\Models\BrandModel;
 use Illuminate\Http\RedirectResponse;
 
-/** Modelos (pestaña de W03). */
+/** Modelos (pestaña de Catálogos). */
 class BrandModelController extends Controller
 {
     public function store(BrandModelRequest $request): RedirectResponse

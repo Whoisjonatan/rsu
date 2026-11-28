@@ -1,4 +1,4 @@
-{{-- W14 Perímetro de la zona. --}}
+{{-- Perímetro de la zona. --}}
 @php
     // Si la validación falló, se vuelve con lo que el usuario había dibujado.
     $points = old('coords_json')

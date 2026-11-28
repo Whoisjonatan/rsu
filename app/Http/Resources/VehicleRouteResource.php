@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Un recorrido de un dia concreto: lo que pinta el calendario (W20) y lo que
- * valida e inicia W21.
+ * Un recorrido de un dia concreto: lo que pinta el calendario y lo que
+ * valida e inicia el modal de inicio de recorrido.
  *
  * @mixin \App\Models\VehicleRoute
  */

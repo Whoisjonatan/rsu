@@ -8,7 +8,7 @@ use App\Models\UserType;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Funciones del personal (W06). El informe exige que Conductor y Ayudante
+ * Funciones del personal. El informe exige que Conductor y Ayudante
  * existan siempre y no se puedan eliminar: van marcadas con `is_system`.
  */
 class UserTypeController extends Controller

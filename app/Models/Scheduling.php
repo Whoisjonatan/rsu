@@ -16,14 +16,14 @@ use Illuminate\Support\Facades\DB;
 
 class Scheduling extends Model
 {
-    /** Relaciones que pintan las listas y la ficha (W17, W18). */
+    /** Relaciones que pintan las listas y la ficha. */
     public const RELATIONS = ['general', 'zone', 'route', 'vehicle', 'schedule', 'driver', 'helpers'];
 
     /** Estados de una programación que sigue en pie (ver scopeInForce). */
     public const IN_FORCE = ['activa', 'reprogramada', 'iniciada'];
 
     /**
-     * Filtros del listado de W17. Los comparten el API y la vista Blade.
+     * Filtros del listado de programaciones. Los comparten el API y la vista Blade.
      *
      * @param  array<string, mixed>  $filters
      */
@@ -42,7 +42,7 @@ class Scheduling extends Model
             ->when(filter_var($filters['current'] ?? false, FILTER_VALIDATE_BOOLEAN), fn ($q) => $q
                 ->where('start_date', '<=', $today)
                 ->where('end_date', '>=', $today))
-            // W17 filtra por fecha ("24/08/2026"): solo las vigentes ese día.
+            // El listado filtra por fecha ("24/08/2026"): solo las vigentes ese día.
             ->when(filled($filters['date'] ?? null), fn ($q) => $q
                 ->whereDate('start_date', '<=', $filters['date'])
                 ->whereDate('end_date', '>=', $filters['date']))
@@ -54,9 +54,9 @@ class Scheduling extends Model
 
     /**
      * Cuelga de cada programación el estado de su recorrido en esa fecha y el
-     * aviso de vacaciones sobrevenidas, que es lo que W17 pinta bajo la tabla.
+     * aviso de vacaciones sobrevenidas, que es lo que el listado pinta bajo la tabla.
      *
-     * La columna ESTADO de W17 no es el estado de la programación
+     * La columna ESTADO del listado no es el estado de la programación
      * (activa/inactiva) sino el del recorrido del día consultado, que vive en
      * otra tabla. Se resuelve en una consulta para toda la página.
      *
@@ -92,7 +92,7 @@ class Scheduling extends Model
 
     /**
      * Cuelga de cada día el estado de su recorrido y el aviso de vacaciones
-     * sobrevenidas: es lo que la pestaña "Detallada" de W17 pinta en cada
+     * sobrevenidas: es lo que la pestaña "Detallada" del listado pinta en cada
      * fila. Cada día tiene a lo sumo un recorrido, el de su fecha.
      *
      * @param  Collection<int, self>  $schedulings
@@ -120,7 +120,7 @@ class Scheduling extends Model
     }
 
     /**
-     * Contadores de la barra superior de W17.
+     * Contadores de la barra superior del listado de programaciones.
      *
      * "Activas" cuenta también las reprogramadas: siguen en pie.
      *
@@ -156,7 +156,7 @@ class Scheduling extends Model
     /**
      * Guarda la regla maestra y regenera los recorridos de cada día en la
      * misma transacción: una programación sin sus recorridos no existe para
-     * el calendario (W20) ni para el inicio de recorrido (W21).
+     * el calendario ni para el inicio de recorrido.
      *
      * @param  array<string, mixed>  $data  Lo validado por SchedulingRules.
      */
@@ -178,7 +178,7 @@ class Scheduling extends Model
     /**
      * Por qué no se puede eliminar, o null si se puede. Si algún recorrido ya
      * arrancó, la programación es historia: se desactiva, no se borra, para
-     * que W20 siga explicando lo que pasó.
+     * que el calendario siga explicando lo que pasó.
      */
     public function deletionBlocker(): ?string
     {
@@ -223,7 +223,7 @@ class Scheduling extends Model
     }
 
     /**
-     * Genera el correlativo PRG-NNNN que muestra W17. Sale de un contador y no
+     * Genera el correlativo PRG-NNNN que muestra el listado. Sale de un contador y no
      * del mayor código existente: si no, eliminar la última programación
      * dejaba su número libre y la siguiente lo repetía.
      */
@@ -263,7 +263,7 @@ class Scheduling extends Model
         return $this->status === 'iniciada';
     }
 
-    /** Arrancó su recorrido (app del conductor o W21): pasa a "iniciada". */
+    /** Arrancó su recorrido (app del conductor o inicio de recorrido del panel): pasa a "iniciada". */
     public function markStarted(): void
     {
         if (in_array($this->status, ['activa', 'reprogramada'], true)) {
@@ -502,9 +502,9 @@ class Scheduling extends Model
     /**
      * Personal de esta programacion con vacaciones dentro de su vigencia.
      *
-     * Las validaciones de W18 se aplican al guardar, pero unas vacaciones se
+     * Las validaciones del formulario se aplican al guardar, pero unas vacaciones se
      * pueden registrar DESPUES de programar: sin esto, la programacion seguiria
-     * en pie como si nada. Es el aviso que W17 muestra bajo la tabla
+     * en pie como si nada. Es el aviso que el listado muestra bajo la tabla
      * ("PRG-0144 esta bloqueada: ... tiene vacaciones desde el 26/08") y el
      * badge "Vacaciones" del calendario.
      *
@@ -550,7 +550,7 @@ class Scheduling extends Model
         return $conflicts;
     }
 
-    /** "Lun, Mié, Vie" para las listas; W17 no tiene sitio para más. */
+    /** "Lun, Mié, Vie" para las listas; el listado no tiene sitio para más. */
     public function weekdaysLabel(): string
     {
         $days = array_map('intval', $this->weekdays ?? []);

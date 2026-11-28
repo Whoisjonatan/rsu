@@ -1,4 +1,4 @@
-{{-- W13 Zonas. --}}
+{{-- Zonas. --}}
 <x-layouts.app title="Zonas"
     :subtitle="$zones->count().' zonas de recolección · '.$zones->where('coords_count', '>', 0)->count().' con perímetro definido'">
     <div x-data="crud({

@@ -1,4 +1,4 @@
-{{-- W01 Inicio de sesión. --}}
+{{-- Inicio de sesión. --}}
 <x-layouts.guest title="Iniciar sesión">
     <div class="flex min-h-screen items-center justify-center bg-cream-100 px-4 py-10" x-data="{ forgot: false }">
         <div class="w-full max-w-sm">

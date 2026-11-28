@@ -90,7 +90,7 @@ class Contract extends Model
             && ($this->end_date === null || $this->end_date->toDateString() >= now()->toDateString());
     }
 
-    /** Columna DURACIÓN de W09: "2 meses" para eventuales, "—" para indefinidos. */
+    /** Columna DURACIÓN de Contratos: "2 meses" para eventuales, "—" para indefinidos. */
     protected function durationLabel(): Attribute
     {
         return Attribute::get(function () {
@@ -106,13 +106,13 @@ class Contract extends Model
         });
     }
 
-    /** Columna SALARIO de W09: "S/ 1,500.00", o "—" en los contratos anteriores al campo. */
+    /** Columna SALARIO de Contratos: "S/ 1,500.00", o "—" en los contratos anteriores al campo. */
     protected function salaryLabel(): Attribute
     {
         return Attribute::get(fn () => $this->salary === null ? '—' : 'S/ '.number_format((float) $this->salary, 2));
     }
 
-    /** Columna PERÍODO DE PRUEBA de W09: "3 meses", o "—" si no tiene. */
+    /** Columna PERÍODO DE PRUEBA de Contratos: "3 meses", o "—" si no tiene. */
     protected function probationLabel(): Attribute
     {
         return Attribute::get(fn () => match ($this->probation_months) {
@@ -129,7 +129,7 @@ class Contract extends Model
     }
 
     /**
-     * Genera el correlativo CON-AAAA-NNN que muestra W09: el mayor número
+     * Genera el correlativo CON-AAAA-NNN que muestra Contratos: el mayor número
      * usado en ese año, más uno. Contar los contratos del año repetía códigos
      * cuando había huecos (contratos eliminados o numerados por el seeder).
      */

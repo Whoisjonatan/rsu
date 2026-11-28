@@ -15,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Dos formas de entrar, un solo API:
         // - Las vistas Blade usan la sesión por cookie. Las pocas pantallas que
-        //   consultan el API en vivo (DNI, checklist de W18, W19, W21) mandan esa
+        //   consultan el API en vivo (DNI, checklist de programación, masiva, inicio de recorrido) mandan esa
         //   misma cookie, y statefulApi() hace que Sanctum la acepte.
         // - La app móvil sigue entrando con token Bearer, como hasta ahora.
         $middleware->statefulApi();

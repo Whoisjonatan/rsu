@@ -12,7 +12,7 @@ use Illuminate\View\View;
 /**
  * Los dos catálogos de la tabla `usertypes`, cada uno en su pantalla:
  *
- * - W06 Funciones del personal (Personal › Funciones): kind "personal".
+ * - Funciones del personal (Personal › Funciones): kind "personal".
  * - Tipos de usuario (Gestión de usuarios): kind "sistema", solo para un
  *   administrador.
  *

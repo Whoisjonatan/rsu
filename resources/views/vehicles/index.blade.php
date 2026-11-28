@@ -1,4 +1,4 @@
-{{-- W04 Listado de vehículos. --}}
+{{-- Listado de vehículos. --}}
 <x-layouts.app title="Vehículos"
     :subtitle="$summary['total'].' vehículos registrados · '.$summary['operativo'].' operativos · '.$summary['mantenimiento'].' en mantenimiento'">
     <x-slot:actions>

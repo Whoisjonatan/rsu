@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 /**
- * Función del personal (W06). El informe exige que Conductor y Ayudante
+ * Función del personal. El informe exige que Conductor y Ayudante
  * existan siempre: van marcadas con `is_system`.
  */
 class UserTypeRequest extends FormRequest

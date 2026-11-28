@@ -32,7 +32,7 @@ class PersonResource extends JsonResource
                 ? asset('storage/'.$this->profile_photo_path)
                 : null,
             'status' => $this->status,
-            // Estado derivado de contrato y vacaciones, que es lo que pinta W07.
+            // Estado derivado de contrato y vacaciones, que es lo que pinta el listado de personal.
             'operational_status' => $this->operationalStatus(),
             'usertype_id' => $this->usertype_id,
             'zone_id' => $this->zone_id,

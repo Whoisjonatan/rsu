@@ -7,7 +7,7 @@ use App\Models\Zone;
 use Illuminate\Database\Seeder;
 
 /**
- * Zonas de recolección (W13) con su perímetro (W14): los cuatro sectores de
+ * Zonas de recolección con su perímetro: los cuatro sectores de
  * José Leonardo Ortiz con los que trabaja el sistema.
  */
 class ZoneSeeder extends Seeder

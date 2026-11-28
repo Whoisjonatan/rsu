@@ -78,7 +78,7 @@ Route::name('api.')->group(function () {
         Route::post('/routes/{vehicleroute}/finish', [MobileController::class, 'finishRoute'])->name('routes.finish');
     });
 
-    // Terminal de marcacion (W11): publico, el trabajador se identifica con DNI y clave.
+    // Terminal de marcacion: publico, el trabajador se identifica con DNI y clave.
     Route::post('/attendances/mark', [AttendanceController::class, 'mark']);
     Route::get('/attendances/windows', [AttendanceController::class, 'windows']);
 
@@ -86,7 +86,7 @@ Route::name('api.')->group(function () {
         Route::get('/me', [AuthController::class, 'me'])->name('me');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-        // Maestros de vehiculos (W03)
+        // Maestros de vehiculos
         Route::apiResource('brands', BrandController::class)->except('show');
         Route::post('brands/{brand}/logo', [BrandController::class, 'uploadLogo'])->name('brands.logo.store');
         Route::delete('brands/{brand}/logo', [BrandController::class, 'deleteLogo'])->name('brands.logo.destroy');
@@ -94,17 +94,17 @@ Route::name('api.')->group(function () {
         Route::apiResource('vehicletypes', VehicleTypeController::class)->except('show');
         Route::apiResource('vehiclecolors', VehicleColorController::class)->except('show');
 
-        // Vehiculos (W04, W05)
+        // Vehiculos
         Route::get('vehicles/summary', [VehicleController::class, 'summary'])->name('vehicles.summary');
         Route::apiResource('vehicles', VehicleController::class);
         Route::post('vehicles/{vehicle}/images', [VehicleImageController::class, 'store'])->name('vehicles.images.store');
         Route::put('vehicles/{vehicle}/images/{image}/profile', [VehicleImageController::class, 'setProfile'])->name('vehicles.images.profile');
         Route::delete('vehicles/{vehicle}/images/{image}', [VehicleImageController::class, 'destroy'])->name('vehicles.images.destroy');
 
-        // Funciones del personal (W06)
+        // Funciones del personal
         Route::apiResource('usertypes', UserTypeController::class)->except('show');
 
-        // Personal (W07, W08)
+        // Personal
         Route::get('people/summary', [PersonController::class, 'summary'])->name('people.summary');
         Route::apiResource('people', PersonController::class)->parameters(['people' => 'person']);
         Route::post('people/{person}/photo', [PersonController::class, 'uploadPhoto'])->name('people.photo.store');
@@ -117,7 +117,7 @@ Route::name('api.')->group(function () {
             ->middleware('throttle:20,1')
             ->name('dni-lookup.show');
 
-        // Contratos (W09) y vacaciones (W10)
+        // Contratos y vacaciones
         Route::apiResource('people.contracts', ContractController::class)
             ->parameters(['people' => 'person'])
             ->except('show');
@@ -127,7 +127,7 @@ Route::name('api.')->group(function () {
         Route::patch('people/{person}/vacations/{vacation}/approve', [VacationController::class, 'approve'])->name('people.vacations.approve');
         Route::patch('people/{person}/vacations/{vacation}/reject', [VacationController::class, 'reject'])->name('people.vacations.reject');
 
-        // Zonas (W13), su perimetro (W14) y sus rutas (W15)
+        // Zonas, su perimetro y sus rutas
         Route::apiResource('zones', ZoneController::class);
         Route::put('zones/{zone}/coords', [ZoneController::class, 'saveCoords'])->name('zones.coords');
         Route::post('zones/{zone}/overlaps', [ZoneController::class, 'overlaps'])->name('zones.overlaps');
@@ -138,20 +138,20 @@ Route::name('api.')->group(function () {
         // Buscador de direcciones del mapa (Nominatim), con freno para no abusar del servicio.
         Route::get('address-search', AddressSearchController::class)->middleware('throttle:30,1')->name('address-search');
 
-        // Reporte de asistencias (W12)
+        // Reporte de asistencias
         Route::get('attendances/by-person', [AttendanceController::class, 'byPerson'])->name('attendances.by-person');
         Route::get('attendances/by-date', [AttendanceController::class, 'byDate'])->name('attendances.by-date');
 
-        // Turnos (W16)
+        // Turnos
         Route::apiResource('schedules', ScheduleController::class)->except('show');
 
-        // Programacion (W17, W18). Guardar una programacion genera ademas los
-        // recorridos de cada dia, que son los que leen W20 y W21.
+        // Programacion. Guardar una programacion genera ademas los
+        // recorridos de cada dia, que son los que leen el calendario y el inicio de recorrido.
         Route::get('schedulings/summary', [SchedulingController::class, 'summary'])->name('schedulings.summary');
         Route::get('schedulings/defaults/{zone}', [SchedulingController::class, 'defaultsForZone'])->name('schedulings.defaults');
-        // La checklist viva del panel derecho de W18: valida sin guardar.
+        // La checklist viva del panel derecho del formulario de programación: valida sin guardar.
         Route::post('schedulings/validate', [SchedulingController::class, 'validateDraft'])->name('schedulings.validate');
-        // Programación masiva (W19): varios grupos en un rango de fechas, de una vez.
+        // Programación masiva: varios grupos en un rango de fechas, de una vez.
         Route::post('schedulings/bulk/validate', [SchedulingController::class, 'bulkValidate'])->name('schedulings.bulk.validate');
         Route::post('schedulings/bulk', [SchedulingController::class, 'bulkStore'])->name('schedulings.bulk');
         // Edicion masiva: mismos cambios a varias programaciones (sin pantalla).
@@ -162,7 +162,7 @@ Route::name('api.')->group(function () {
         // Grupos de personal: disponibilidad en vivo para el formulario.
         Route::post('staff-groups/availability', [StaffGroupController::class, 'availability'])->name('staff-groups.availability');
 
-        // Recorridos por dia: calendario (W20) e inicio de recorrido (W21).
+        // Recorridos por dia: calendario e inicio de recorrido.
         // No hay store ni destroy: los recorridos los genera la programacion.
         Route::get('vehicleroutes/summary', [VehicleRouteController::class, 'summary'])->name('vehicleroutes.summary');
         Route::post('vehicleroutes/start-batch', [VehicleRouteController::class, 'startBatch'])->name('vehicleroutes.start-batch');

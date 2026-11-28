@@ -16,7 +16,7 @@ use Illuminate\View\View;
 
 class VehicleController extends Controller
 {
-    /** W04 Listado de vehículos. */
+    /** Listado de vehículos. */
     public function index(Request $request): View
     {
         ListUrl::remember('vehicles.index');
@@ -42,7 +42,7 @@ class VehicleController extends Controller
         ]);
     }
 
-    /** W05 Ficha de vehículo: alta. */
+    /** Ficha de vehículo: alta. */
     public function create(): View
     {
         return view('vehicles.form', ['vehicle' => null, ...$this->catalogs()]);
@@ -60,7 +60,7 @@ class VehicleController extends Controller
         return redirect()->route('vehicles.index')->with('success', "Vehículo {$vehicle->code} registrado.");
     }
 
-    /** W05 Ficha de vehículo: edición. */
+    /** Ficha de vehículo: edición. */
     public function edit(Vehicle $vehicle): View
     {
         return view('vehicles.form', [

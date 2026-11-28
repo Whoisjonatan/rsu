@@ -9,7 +9,7 @@ use App\Models\Vacation;
 use Illuminate\Http\RedirectResponse;
 
 /**
- * W10 Vacaciones del personal (pestaña de la ficha). Toda solicitud entra
+ * Vacaciones del personal (pestaña de la ficha). Toda solicitud entra
  * pendiente; aprobada pasa a programada y rechazada queda cerrada.
  */
 class VacationController extends Controller

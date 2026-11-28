@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * W12 lista la asistencia con su TURNO: la marcacion se hace dentro de la
+     * El reporte lista la asistencia con su TURNO: la marcacion se hace dentro de la
      * ventana horaria de un turno, y hay que guardar cual fue.
      */
     public function up(): void

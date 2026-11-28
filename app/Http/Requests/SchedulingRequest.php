@@ -9,13 +9,13 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Alta y edicion de una programacion (W18).
+ * Alta y edicion de una programacion.
  *
  * El alta registra una programación general y la desglosa en una por día
  * (GeneralScheduling::register); la edición por API cambia un solo día.
  *
- * Las reglas viven en SchedulingRules porque la checklist en vivo de W18 y la
- * edicion masiva de W19 tienen que aplicar exactamente las mismas.
+ * Las reglas viven en SchedulingRules porque la checklist en vivo del formulario y la
+ * edicion masiva tienen que aplicar exactamente las mismas.
  */
 class SchedulingRequest extends FormRequest
 {
@@ -114,7 +114,7 @@ class SchedulingRequest extends FormRequest
     }
 
     /**
-     * Los días que se crearían. Lo usa la checklist de W18 para decir
+     * Los días que se crearían. Lo usa la checklist del formulario para decir
      * cuantos dias cubre lo que se esta programando.
      *
      * @return list<string>

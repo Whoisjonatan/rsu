@@ -139,7 +139,7 @@ class Vacation extends Model
     }
 
     /**
-     * Los indicadores de W10 para un período. `pending_days` es el saldo que
+     * Los indicadores de Vacaciones para un período. `pending_days` es el saldo que
      * queda por pedir; lo que espera aprobación va en `requested_days`.
      *
      * @return array{year: int, max_days: int, scheduled_days: int, requested_days: int, pending_days: int, eligible: bool}
@@ -152,7 +152,7 @@ class Vacation extends Model
             'scheduled_days' => static::usedDays($person->id, $year, statuses: self::APPROVED_STATUSES),
             'requested_days' => static::usedDays($person->id, $year, statuses: ['pendientes']),
             'pending_days' => static::pendingDays($person->id, $year),
-            // Si no tiene contrato que dé derecho, W10 no deja registrar.
+            // Si no tiene contrato que dé derecho, Vacaciones no deja registrar.
             'eligible' => $person->isVacationEligible(),
         ];
     }

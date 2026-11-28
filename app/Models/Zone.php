@@ -83,7 +83,7 @@ class Zone extends Model
     }
 
     /**
-     * Guarda el perímetro (W14) completo de una vez.
+     * Guarda el perímetro completo de una vez.
      *
      * Entero y no vértice a vértice: dibujar un polígono es añadir, mover y
      * borrar puntos hasta que cierra, e ir sincronizando cada clic dejaría
@@ -113,7 +113,7 @@ class Zone extends Model
 
     /**
      * Área en km² del polígono que forman los vértices, sobre la esfera
-     * terrestre (la misma fórmula que Turf.js y el mapa de W14), o null si no
+     * terrestre (la misma fórmula que Turf.js y el mapa del perímetro), o null si no
      * hay figura. Con menos de 3 puntos no se encierra nada.
      *
      * @param  list<array{latitude: float|string, longitude: float|string}>  $coords
@@ -143,7 +143,7 @@ class Zone extends Model
 
     /**
      * Otras zonas cuyo perímetro se cruza con estos vértices, con cuánto terreno
-     * comparten. Es un aviso, no un bloqueo: lo usa W14 mientras se dibuja y al
+     * comparten. Es un aviso, no un bloqueo: lo usa el mapa del perímetro mientras se dibuja y al
      * guardar.
      *
      * El área común se estima con una rejilla de OVERLAP_GRID² puntos sobre el

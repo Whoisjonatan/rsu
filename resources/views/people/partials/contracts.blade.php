@@ -1,4 +1,4 @@
-{{-- W09 Contratos del personal. --}}
+{{-- Contratos del personal. --}}
 @php
     $regimes = ['Obrero municipal', 'Empleado municipal', 'Locación de servicios'];
 @endphp

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * W08 pide categoria de licencia y avisa "licencia no vigente": el informe
+     * La ficha de personal pide categoria de licencia y avisa "licencia no vigente": el informe
      * exige validar la licencia, y solo se puede si se guarda su vencimiento.
      */
     public function up(): void

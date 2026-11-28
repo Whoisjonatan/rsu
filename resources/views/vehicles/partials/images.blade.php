@@ -1,5 +1,5 @@
 {{--
-    Imágenes del vehículo (W05): subir, marcar la de perfil y eliminar.
+    Imágenes del vehículo: subir, marcar la de perfil y eliminar.
 
     - Con el vehículo ya registrado, cada acción es un formulario propio que
       va directo al servidor.

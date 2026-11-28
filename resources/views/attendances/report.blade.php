@@ -1,4 +1,4 @@
-{{-- W12 Reporte de asistencias. --}}
+{{-- Reporte de asistencias. --}}
 @php
     $byDate = $tab === 'fecha';
     $summary = $report['summary'] ?? null;
