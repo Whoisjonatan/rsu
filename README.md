@@ -157,8 +157,8 @@ php artisan serve --host=0.0.0.0       # celular físico en la misma red Wi-Fi
 Con un celular físico hay que cambiar `BASE_URL` en `api/apiClient.java` por la IP de la PC
 (por ejemplo `http://192.168.1.20:8000/api/`) y permitir el puerto 8000 en el firewall de Windows.
 
-- **Conductores:** se crean en el panel (*Usuarios*) con la función *Conductor*; entran a la app
-  con su DNI y clave.
+- **Conductores:** se crean en el panel (*Personal*) con la función *Conductor* y una contraseña;
+  entran a la app con su DNI y esa contraseña.
 - **Ciudadanos:** se registran desde la propia app y eligen su zona.
 
 ## Estado
